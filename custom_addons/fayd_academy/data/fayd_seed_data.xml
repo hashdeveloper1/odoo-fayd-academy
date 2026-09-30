@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Singleton Settings -->
+    <record id="fayd_settings_default" model="fayd.settings">
+        <field name="name">أكاديمية فيض</field>
+        <field name="name_en">Fayd Academy</field>
+        <field name="whatsapp">201141010334</field>
+        <field name="phone">+201141010334</field>
+        <field name="email">info@fayd.academy</field>
+        <field name="student_login_domain">student.fayd.academy</field>
+    </record>
+
+    <!-- 7 SAR Packages (Bilingual AR + EN) -->
+    <record id="pkg_barakah_30" model="fayd.package">
+        <field name="name">باقة البركة — ٣٠ دقيقة</field>
+        <field name="name_en">Al-Barakah Plan — 30 min</field>
+        <field name="tier">البركة</field>
+        <field name="tier_en">Al-Barakah</field>
+        <field name="weekly_sessions">1</field>
+        <field name="session_duration">30</field>
+        <field name="price">80</field>
+        <field name="sequence">10</field>
+    </record>
+    <record id="pkg_barakah_40" model="fayd.package">
+        <field name="name">باقة البركة — ٤٠ دقيقة</field>
+        <field name="name_en">Al-Barakah Plan — 40 min</field>
+        <field name="tier">البركة</field>
+        <field name="tier_en">Al-Barakah</field>
+        <field name="weekly_sessions">1</field>
+        <field name="session_duration">40</field>
+        <field name="price">100</field>
+        <field name="sequence">20</field>
+    </record>
+    <record id="pkg_barakah_60" model="fayd.package">
+        <field name="name">باقة البركة — ٦٠ دقيقة</field>
+        <field name="name_en">Al-Barakah Plan — 60 min</field>
+        <field name="tier">البركة</field>
+        <field name="tier_en">Al-Barakah</field>
+        <field name="weekly_sessions">1</field>
+        <field name="session_duration">60</field>
+        <field name="price">120</field>
+        <field name="sequence">30</field>
+    </record>
+    <record id="pkg_tamayyuz_30" model="fayd.package">
+        <field name="name">باقة التميز — ٣٠ دقيقة</field>
+        <field name="name_en">Al-Tamayyuz Plan — 30 min</field>
+        <field name="tier">التميز</field>
+        <field name="tier_en">Al-Tamayyuz</field>
+        <field name="weekly_sessions">3</field>
+        <field name="session_duration">30</field>
+        <field name="price">180</field>
+        <field name="sequence">40</field>
+    </record>
+    <record id="pkg_tamayyuz_40" model="fayd.package">
+        <field name="name">باقة التميز — ٤٠ دقيقة</field>
+        <field name="name_en">Al-Tamayyuz Plan — 40 min</field>
+        <field name="tier">التميز</field>
+        <field name="tier_en">Al-Tamayyuz</field>
+        <field name="weekly_sessions">3</field>
+        <field name="session_duration">40</field>
+        <field name="price">200</field>
+        <field name="is_featured" eval="True"/>
+        <field name="sequence">50</field>
+    </record>
+    <record id="pkg_tamayyuz_60" model="fayd.package">
+        <field name="name">باقة التميز — ٦٠ دقيقة</field>
+        <field name="name_en">Al-Tamayyuz Plan — 60 min</field>
+        <field name="tier">التميز</field>
+        <field name="tier_en">Al-Tamayyuz</field>
+        <field name="weekly_sessions">3</field>
+        <field name="session_duration">60</field>
+        <field name="price">220</field>
+        <field name="sequence">60</field>
+    </record>
+    <record id="pkg_arabic_40" model="fayd.package">
+        <field name="name">باقة اللغة العربية — ٤٠ دقيقة</field>
+        <field name="name_en">Arabic Mastery Plan — 40 min</field>
+        <field name="tier">اللغة العربية</field>
+        <field name="tier_en">Arabic Mastery</field>
+        <field name="weekly_sessions">2</field>
+        <field name="session_duration">40</field>
+        <field name="price">250</field>
+        <field name="sequence">70</field>
+    </record>
+
+    <!-- 5 Starter Achievements (Bilingual AR + EN) -->
+    <record id="ach_first_session" model="fayd.achievement">
+        <field name="name">انطلاقة مباركة</field>
+        <field name="name_en">Blessed Start</field>
+        <field name="code">FIRST_SESSION</field>
+        <field name="icon">★</field>
+        <field name="points">50</field>
+        <field name="description">إتمام أول حلقة تعليمية بنجاح.</field>
+        <field name="description_en">Completed the very first learning session.</field>
+    </record>
+    <record id="ach_first_node" model="fayd.achievement">
+        <field name="name">فاتح المحطات</field>
+        <field name="name_en">Pathfinder</field>
+        <field name="code">FIRST_NODE</field>
+        <field name="icon">✦</field>
+        <field name="points">75</field>
+        <field name="description">إتقان أول محطة في خريطة التعلّم.</field>
+        <field name="description_en">Mastered the first node on the learning map.</field>
+    </record>
+    <record id="ach_milestone" model="fayd.achievement">
+        <field name="name">نجم المحطات المفصلية</field>
+        <field name="name_en">Milestone Star</field>
+        <field name="code">MILESTONE_STAR</field>
+        <field name="icon">◈</field>
+        <field name="points">150</field>
+        <field name="description">اجتياز تقييم مفصلي شامل بتفوّق.</field>
+        <field name="description_en">Passed a major milestone assessment with excellence.</field>
+    </record>
+    <record id="ach_excellence" model="fayd.achievement">
+        <field name="name">وسام الإتقان (95+)</field>
+        <field name="name_en">Mastery Medal (95+)</field>
+        <field name="code">EXCELLENCE_95</field>
+        <field name="icon">❖</field>
+        <field name="points">100</field>
+        <field name="description">تحقيق درجة 95 فأعلى في تقييم محطة.</field>
+        <field name="description_en">Achieved 95% or higher in a node assessment.</field>
+    </record>
+    <record id="ach_consistency" model="fayd.achievement">
+        <field name="name">المثابر الملتزم</field>
+        <field name="name_en">Consistent Learner</field>
+        <field name="code">CONSISTENT</field>
+        <field name="icon">◆</field>
+        <field name="points">120</field>
+        <field name="description">الانتظام المتميز في الحلقات والواجبات.</field>
+        <field name="description_en">Outstanding consistency in attendance and homework.</field>
+    </record>
+</odoo>

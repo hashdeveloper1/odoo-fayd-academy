@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="seq_fayd_enrollment" model="ir.sequence">
+        <field name="name">Fayd Enrollment Sequence</field>
+        <field name="code">fayd.enrollment</field>
+        <field name="prefix">ENR-%(year)s-</field>
+        <field name="padding">4</field>
+    </record>
+    <record id="seq_fayd_session" model="ir.sequence">
+        <field name="name">Fayd Session Sequence</field>
+        <field name="code">fayd.session</field>
+        <field name="prefix">SES-%(year)s-</field>
+        <field name="padding">4</field>
+    </record>
+    <record id="seq_fayd_booking" model="ir.sequence">
+        <field name="name">Fayd Booking Sequence</field>
+        <field name="code">fayd.booking</field>
+        <field name="prefix">BK-%(year)s-</field>
+        <field name="padding">4</field>
+    </record>
+</odoo>
