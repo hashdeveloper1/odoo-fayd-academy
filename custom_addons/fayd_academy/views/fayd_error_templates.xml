@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ==================== 100% WHITE-LABEL FAYD ERROR PAGE (Replaces ALL Odoo Ghost 404/403/400/500 Pages!) ==================== -->
+    <template id="fayd_error_page_shell" name="Fayd Academy White-Label Error Page">
+        <t t-set="fayd_lang" t-value="'en' if request.httprequest.cookies.get('fayd_lang') == 'en' else 'ar'"/>
+        <t t-set="is_en" t-value="fayd_lang == 'en'"/>
+        <t t-set="is_dark" t-value="request.httprequest.cookies.get('fayd_theme') == 'dark'"/>
+        <t t-set="err_code" t-value="err_code or '404'"/>
+        <t t-set="cfg" t-value="request.env['fayd.settings'].sudo().search([], limit=1)"/>
+        <t t-set="site_name" t-value="(cfg.name_en if is_en and cfg and cfg.name_en else (cfg.name if cfg else '')) or ('Fayd Academy' if is_en else 'أكاديمية فيض')"/>
+        <html t-att-lang="fayd_lang" t-att-dir="'ltr' if is_en else 'rtl'" t-att-class="'fayd-dark' if is_dark else ''">
+            <head>
+                <meta charset="utf-8"/>
+                <meta name="viewport" content="width=device-width, initial-scale=1"/>
+                <title><t t-out="err_code"/> — <t t-out="site_name"/></title>
+                <link rel="icon" type="image/svg+xml" href="/fayd_academy/static/img/fayd_logo.svg"/>
+                <link rel="stylesheet" href="/fayd_academy/static/src/css/fayd_public.css?v=5"/>
+            </head>
+            <body>
+                <header class="fayd-topbar">
+                    <div class="fayd-wrap fayd-topbar-inner">
+                        <a class="fayd-brand" href="/">
+                            <img class="fayd-logo-img" src="/fayd_academy/static/img/fayd_logo.svg" alt="Fayd Academy"/>
+                            <span><t t-out="site_name"/></span>
+                        </a>
+                        <nav class="fayd-nav-center">
+                            <a class="fayd-nav-item" href="/"><t t-out="'Home' if is_en else 'الرئيسية'"/></a>
+                            <a class="fayd-nav-item" href="/tracks"><t t-out="'Tracks' if is_en else 'المسارات'"/></a>
+                            <a class="fayd-nav-item" href="/teachers"><t t-out="'Teachers' if is_en else 'المعلمون'"/></a>
+                            <a class="fayd-nav-item" href="/packages"><t t-out="'Packages' if is_en else 'الباقات'"/></a>
+                            <a class="fayd-nav-item" href="/contact"><t t-out="'Contact' if is_en else 'تواصل معنا'"/></a>
+                        </nav>
+                        <div class="fayd-nav-controls">
+                            <a class="fayd-cta-btn ghost sm" href="/login"><t t-out="'Sign In' if is_en else 'تسجيل الدخول'"/></a>
+                            <a class="fayd-cta-btn gold sm" href="/signup"><t t-out="'Create Account' if is_en else 'أنشئ حسابك'"/></a>
+                        </div>
+                    </div>
+                </header>
+
+                <main class="fayd-auth-page" style="min-height:calc(100vh - 180px);">
+                    <div class="fayd-err-card">
+                        <div class="fayd-err-badge"><t t-out="err_code"/></div>
+                        <div class="fayd-ornament" style="margin-bottom:18px;" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12,1 14.8,8.5 22.5,12 14.8,15.5 12,23 9.2,15.5 1.5,12 9.2,8.5"/></svg>
+                        </div>
+                        <h1><t t-out="err_title"/></h1>
+                        <p><t t-out="err_desc"/></p>
+                        <div class="fayd-err-actions">
+                            <a class="fayd-cta-btn gold" href="/"><t t-out="'Back to Home' if is_en else 'العودة إلى الرئيسية'"/></a>
+                            <a class="fayd-cta-btn ghost" href="/login"><t t-out="'Sign In' if is_en else 'تسجيل الدخول'"/></a>
+                            <a class="fayd-cta-btn ghost" href="/contact"><t t-out="'Contact Support' if is_en else 'تواصل معنا'"/></a>
+                        </div>
+                    </div>
+                </main>
+
+                <footer class="fayd-footer fayd-geo-dark" style="padding:26px 0;">
+                    <div class="fayd-wrap fayd-footer-bottom" style="padding-top:0;">
+                        <div><t t-out="'© 2026 ' + site_name + ' — All Rights Reserved' if is_en else '© 2026 ' + site_name + ' — جميع الحقوق محفوظة'"/></div>
+                        <div><t t-out="'E-Learning &amp; Academic Progress Platform' if is_en else 'منصة التعليم الإلكتروني والمتابعة الأكاديمية'"/></div>
+                    </div>
+                </footer>
+            </body>
+        </html>
+    </template>
+
+    <!-- Override ALL Odoo http_routing error pages cleanly -->
+    <template id="fayd_override_404" inherit_id="http_routing.404" priority="99">
+        <xpath expr="//t[@t-call='web.frontend_layout']" position="replace">
+            <t t-set="fayd_is_en" t-value="request.httprequest.cookies.get('fayd_lang') == 'en'"/>
+            <t t-set="err_code" t-value="'404'"/>
+            <t t-set="err_title" t-value="'Page Not Found' if fayd_is_en else 'عذراً، الصفحة غير موجودة'"/>
+            <t t-set="err_desc" t-value="'The link you followed may be incorrect or moved. Use the buttons below to return safely to Fayd Academy.' if fayd_is_en else 'الرابط الذي طلبته غير متاح أو قد يكون كُتب بشكل غير صحيح. يمكنك العودة بسهولة إلى الصفحة الرئيسية أو تسجيل الدخول.'"/>
+            <t t-call="fayd_academy.fayd_error_page_shell"/>
+        </xpath>
+    </template>
+
+    <template id="fayd_override_403" inherit_id="http_routing.403" priority="99">
+        <xpath expr="//t[@t-call='web.frontend_layout']" position="replace">
+            <t t-set="fayd_is_en" t-value="request.httprequest.cookies.get('fayd_lang') == 'en'"/>
+            <t t-set="err_code" t-value="'403'"/>
+            <t t-set="err_title" t-value="'Access Restricted' if fayd_is_en else 'هذه الصفحة تتطلب صلاحية دخول'"/>
+            <t t-set="err_desc" t-value="'Please sign in with an authorized account to access this section, or return to the academy homepage.' if fayd_is_en else 'يرجى تسجيل الدخول بحساب مخوّل للوصول إلى هذا القسم، أو العودة إلى الصفحة الرئيسية للأكاديمية.'"/>
+            <t t-call="fayd_academy.fayd_error_page_shell"/>
+        </xpath>
+    </template>
+
+    <template id="fayd_override_400" inherit_id="http_routing.400" priority="99">
+        <xpath expr="//t[@t-call='web.frontend_layout']" position="replace">
+            <t t-set="fayd_is_en" t-value="request.httprequest.cookies.get('fayd_lang') == 'en'"/>
+            <t t-set="err_code" t-value="'400'"/>
+            <t t-set="err_title" t-value="'Invalid Request' if fayd_is_en else 'طلب غير مكتمل'"/>
+            <t t-set="err_desc" t-value="'We could not process this request. Please refresh or return to the homepage.' if fayd_is_en else 'تعذّر معالجة هذا الطلب؛ يرجى العودة إلى الصفحة الرئيسية والمحاولة من جديد.'"/>
+            <t t-call="fayd_academy.fayd_error_page_shell"/>
+        </xpath>
+    </template>
+
+    <template id="fayd_override_4xx" inherit_id="http_routing.4xx" priority="99">
+        <xpath expr="//t[@t-call='web.frontend_layout']" position="replace">
+            <t t-set="fayd_is_en" t-value="request.httprequest.cookies.get('fayd_lang') == 'en'"/>
+            <t t-set="err_code" t-value="str(status_code or '404')"/>
+            <t t-set="err_title" t-value="'Page Unavailable' if fayd_is_en else 'الصفحة غير متاحة حالياً'"/>
+            <t t-set="err_desc" t-value="'Please return to Fayd Academy homepage or contact our support team.' if fayd_is_en else 'يمكنك العودة إلى الصفحة الرئيسية لأكاديمية فيض أو التواصل مع فريق الدعم.'"/>
+            <t t-call="fayd_academy.fayd_error_page_shell"/>
+        </xpath>
+    </template>
+
+    <template id="fayd_override_http_error" inherit_id="http_routing.http_error" priority="99">
+        <xpath expr="//t[@t-call='web.frontend_layout']" position="replace">
+            <t t-set="fayd_is_en" t-value="request.httprequest.cookies.get('fayd_lang') == 'en'"/>
+            <t t-set="err_code" t-value="str(status_code or 'Error')"/>
+            <t t-set="err_title" t-value="'Something Went Wrong' if fayd_is_en else 'حدث خطأ مؤقت'"/>
+            <t t-set="err_desc" t-value="'Please try again in a moment or return to the Fayd Academy homepage.' if fayd_is_en else 'يرجى المحاولة مرة أخرى بعد لحظات أو العودة إلى الصفحة الرئيسية لأكاديمية فيض.'"/>
+            <t t-call="fayd_academy.fayd_error_page_shell"/>
+        </xpath>
+    </template>
+</odoo>

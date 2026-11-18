@@ -1,0 +1,1037 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ==================== AD-01: OWL 3 EXECUTIVE DASHBOARD ==================== -->
+    <record id="action_fayd_dashboard" model="ir.actions.client">
+        <field name="name">لوحة القيادة — Dashboard</field>
+        <field name="tag">fayd_academy_dashboard</field>
+    </record>
+
+    <!-- ==================== STUDENTS (AD-02/03) ==================== -->
+    <record id="view_fayd_student_search" model="ir.ui.view">
+        <field name="name">fayd.student.search</field>
+        <field name="model">fayd.student</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="student_code"/>
+                <field name="email"/>
+                <field name="guardian_id"/>
+                <filter name="active_students" string="النشطون" domain="[('state', '=', 'active')]"/>
+                <filter name="paused_students" string="الموقوفون" domain="[('state', '=', 'paused')]"/>
+                <group>
+                    <filter name="grp_guardian" string="ولي الأمر" context="{'group_by': 'guardian_id'}"/>
+                    <filter name="grp_state" string="الحالة" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="view_fayd_student_list" model="ir.ui.view">
+        <field name="name">fayd.student.list</field>
+        <field name="model">fayd.student</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="student_code"/>
+                <field name="name"/>
+                <field name="email"/>
+                <field name="guardian_id"/>
+                <field name="age"/>
+                <field name="gender"/>
+                <field name="overall_progress" widget="progressbar"/>
+                <field name="points_total"/>
+                <field name="state" widget="badge" decoration-success="state == 'active'" decoration-warning="state == 'paused'" decoration-info="state == 'graduated'"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_fayd_student_kanban" model="ir.ui.view">
+        <field name="name">fayd.student.kanban</field>
+        <field name="model">fayd.student</field>
+        <field name="arch" type="xml">
+            <kanban>
+                <field name="name"/>
+                <field name="student_code"/>
+                <field name="guardian_id"/>
+                <field name="overall_progress"/>
+                <field name="points_total"/>
+                <field name="state"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex justify-content-between align-items-start mb-1">
+                            <strong class="fs-6"><field name="name"/></strong>
+                            <field name="state" widget="badge" decoration-success="state == 'active'" decoration-warning="state == 'paused'"/>
+                        </div>
+                        <div class="text-muted small mb-2">
+                            <span dir="ltr"><field name="student_code"/></span> · ولي الأمر: <field name="guardian_id"/>
+                        </div>
+                        <div class="mb-2"><field name="overall_progress" widget="progressbar"/></div>
+                        <div class="d-flex justify-content-between small text-muted">
+                            <span>العمر: <field name="age"/> سنة</span>
+                            <strong>⭐ <field name="points_total"/> نقطة</strong>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+    <record id="view_fayd_student_form" model="ir.ui.view">
+        <field name="name">fayd.student.form</field>
+        <field name="model">fayd.student</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_enable_portal" string="تفعيل بوابة الطالب" type="object" class="btn-primary"/>
+                    <field name="state" widget="statusbar" options="{'clickable': '1'}"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="اسم الطالب الكامل"/></h1>
+                        <div class="text-muted"><field name="student_code" readonly="1"/></div>
+                    </div>
+                    <group>
+                        <group string="بيانات الحساب والأسرة">
+                            <field name="name_en"/>
+                            <field name="email"/>
+                            <field name="temp_passcode"/>
+                            <field name="guardian_id"/>
+                            <field name="user_id"/>
+                        </group>
+                        <group string="الملف الأكاديمي">
+                            <field name="age"/>
+                            <field name="gender"/>
+                            <field name="overall_progress" widget="progressbar"/>
+                            <field name="completed_nodes_count"/>
+                            <field name="total_nodes_count"/>
+                            <field name="points_total"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="الاشتراكات">
+                            <field name="enrollment_ids">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="track_id"/>
+                                    <field name="teacher_id"/>
+                                    <field name="package_id"/>
+                                    <field name="progress_pct" widget="progressbar"/>
+                                    <field name="state" widget="badge" decoration-success="state == 'active'" decoration-warning="state == 'paused'"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="خريطة المحطات">
+                            <field name="progress_ids">
+                                <list>
+                                    <field name="track_id"/>
+                                    <field name="unit_id"/>
+                                    <field name="node_id"/>
+                                    <field name="score"/>
+                                    <field name="state" widget="badge" decoration-success="state == 'completed'" decoration-info="state == 'in_progress'" decoration-muted="state == 'locked'"/>
+                                    <field name="completed_at"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="التقارير">
+                            <field name="report_ids">
+                                <list>
+                                    <field name="submitted_at"/>
+                                    <field name="teacher_id"/>
+                                    <field name="node_id"/>
+                                    <field name="attendance" widget="badge"/>
+                                    <field name="rating" widget="badge"/>
+                                    <field name="score"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="الأوسمة">
+                            <field name="achievement_ids">
+                                <list>
+                                    <field name="achievement_id"/>
+                                    <field name="points"/>
+                                    <field name="awarded_at"/>
+                                    <field name="notes"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="action_fayd_student" model="ir.actions.act_window">
+        <field name="name">الطلاب — Students</field>
+        <field name="res_model">fayd.student</field>
+        <field name="view_mode">list,kanban,form</field>
+    </record>
+
+    <!-- ==================== TEACHERS (AD-04/05) ==================== -->
+    <record id="view_fayd_teacher_search" model="ir.ui.view">
+        <field name="name">fayd.teacher.search</field>
+        <field name="model">fayd.teacher</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="email"/>
+                <field name="specialization"/>
+                <filter name="active_teachers" string="النشطون" domain="[('state', '=', 'active')]"/>
+                <filter name="published_teachers" string="معروض بالموقع" domain="[('publish_on_website', '=', True)]"/>
+            </search>
+        </field>
+    </record>
+    <record id="view_fayd_teacher_list" model="ir.ui.view">
+        <field name="name">fayd.teacher.list</field>
+        <field name="model">fayd.teacher</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="public_name_en"/>
+                <field name="email"/>
+                <field name="phone"/>
+                <field name="specialization"/>
+                <field name="track_ids" widget="many2many_tags"/>
+                <field name="student_count"/>
+                <field name="publish_on_website" widget="boolean_toggle"/>
+                <field name="state" widget="badge" decoration-success="state == 'active'" decoration-muted="state == 'inactive'"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_fayd_teacher_form" model="ir.ui.view">
+        <field name="name">fayd.teacher.form</field>
+        <field name="model">fayd.teacher</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_enable_portal" string="تفعيل حساب المعلم" type="object" class="btn-primary"/>
+                    <field name="state" widget="statusbar" options="{'clickable': '1'}"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="اسم المعلم"/></h1>
+                    </div>
+                    <group>
+                        <group string="بيانات التواصل والحساب">
+                            <field name="public_name"/>
+                            <field name="public_name_en"/>
+                            <field name="email"/>
+                            <field name="phone"/>
+                            <field name="user_id"/>
+                            <field name="temp_password"/>
+                        </group>
+                        <group string="التخصص والعرض بالموقع">
+                            <field name="specialization"/>
+                            <field name="specialization_en"/>
+                            <field name="public_experience"/>
+                            <field name="public_experience_en"/>
+                            <field name="track_ids" widget="many2many_tags"/>
+                            <field name="publish_on_website"/>
+                            <field name="sequence"/>
+                        </group>
+                    </group>
+                    <group string="النبذة التعريفية">
+                        <field name="public_bio"/>
+                        <field name="public_bio_en"/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="action_fayd_teacher" model="ir.actions.act_window">
+        <field name="name">المعلمون — Teachers</field>
+        <field name="res_model">fayd.teacher</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- ==================== GUARDIANS (AD-06) ==================== -->
+    <record id="view_fayd_guardian_list" model="ir.ui.view">
+        <field name="name">fayd.guardian.list</field>
+        <field name="model">fayd.guardian</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="name_en"/>
+                <field name="phone"/>
+                <field name="email"/>
+                <field name="student_count"/>
+                <field name="user_id"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_fayd_guardian_form" model="ir.ui.view">
+        <field name="name">fayd.guardian.form</field>
+        <field name="model">fayd.guardian</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_enable_portal" string="تفعيل حساب ولي الأمر" type="object" class="btn-primary"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group string="بيانات التواصل">
+                            <field name="name_en"/>
+                            <field name="phone"/>
+                            <field name="whatsapp"/>
+                            <field name="email"/>
+                        </group>
+                        <group string="حساب البوابة">
+                            <field name="user_id"/>
+                            <field name="temp_password"/>
+                            <field name="student_count"/>
+                        </group>
+                    </group>
+                    <group string="ملاحظات"><field name="notes" nolabel="1"/></group>
+                    <notebook>
+                        <page string="الأبناء المسجّلون">
+                            <field name="student_ids">
+                                <list>
+                                    <field name="student_code"/>
+                                    <field name="name"/>
+                                    <field name="age"/>
+                                    <field name="overall_progress" widget="progressbar"/>
+                                    <field name="points_total"/>
+                                    <field name="state" widget="badge"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="action_fayd_guardian" model="ir.actions.act_window">
+        <field name="name">أولياء الأمور — Guardians</field>
+        <field name="res_model">fayd.guardian</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- ==================== CURRICULUM: TRACKS, LEVELS, UNITS, NODES (AD-07/08) ==================== -->
+    <record id="view_fayd_track_list" model="ir.ui.view">
+        <field name="name">fayd.track.list</field>
+        <field name="model">fayd.track</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="sequence" widget="handle"/>
+                <field name="code"/>
+                <field name="name"/>
+                <field name="name_en"/>
+                <field name="total_nodes" string="المحطات"/>
+                <field name="publish_on_website" widget="boolean_toggle"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_fayd_track_form" model="ir.ui.view">
+        <field name="name">fayd.track.form</field>
+        <field name="model">fayd.track</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="name_en"/>
+                            <field name="code"/>
+                            <field name="total_nodes"/>
+                        </group>
+                        <group>
+                            <field name="accent_color" widget="color"/>
+                            <field name="sequence"/>
+                            <field name="publish_on_website"/>
+                            <field name="active"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="description"/>
+                        <field name="description_en"/>
+                    </group>
+                    <notebook>
+                        <page string="المستويات">
+                            <field name="level_ids">
+                                <list>
+                                    <field name="sequence"/>
+                                    <field name="name"/>
+                                    <field name="name_en"/>
+                                    <field name="active"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_fayd_track" model="ir.actions.act_window">
+        <field name="name">المسارات الأكاديمية — Tracks</field>
+        <field name="res_model">fayd.track</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="view_fayd_node_search" model="ir.ui.view">
+        <field name="name">fayd.node.search</field>
+        <field name="model">fayd.node</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="track_id"/>
+                <field name="unit_id"/>
+                <filter name="milestones" string="المحطات المفصلية" domain="[('is_milestone', '=', True)]"/>
+                <group>
+                    <filter name="grp_track" string="المسار" context="{'group_by': 'track_id'}"/>
+                    <filter name="grp_unit" string="الوحدة" context="{'group_by': 'unit_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="view_fayd_node_list" model="ir.ui.view">
+        <field name="name">fayd.node.list</field>
+        <field name="model">fayd.node</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="sequence" widget="handle"/>
+                <field name="track_id"/>
+                <field name="unit_id"/>
+                <field name="name"/>
+                <field name="name_en"/>
+                <field name="completion_rule" widget="badge"/>
+                <field name="min_score"/>
+                <field name="is_milestone"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_fayd_node_form" model="ir.ui.view">
+        <field name="name">fayd.node.form</field>
+        <field name="model">fayd.node</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="name_en"/>
+                            <field name="unit_id"/>
+                            <field name="level_id"/>
+                            <field name="track_id"/>
+                        </group>
+                        <group>
+                            <field name="sequence"/>
+                            <field name="is_milestone"/>
+                            <field name="completion_rule"/>
+                            <field name="min_score"/>
+                            <field name="prerequisite_ids" widget="many2many_tags"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="description"/>
+                        <field name="description_en"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_fayd_node" model="ir.actions.act_window">
+        <field name="name">المحطات التعليمية — Nodes</field>
+        <field name="res_model">fayd.node</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- ==================== OPERATIONS: ENROLLMENTS, SESSIONS, REPORTS (AD-09/10/11) ==================== -->
+    <record id="view_fayd_enrollment_search" model="ir.ui.view">
+        <field name="name">fayd.enrollment.search</field>
+        <field name="model">fayd.enrollment</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="student_id"/>
+                <field name="teacher_id"/>
+                <field name="track_id"/>
+                <filter name="enr_active" string="النشطة" domain="[('state', '=', 'active')]"/>
+                <filter name="enr_draft" string="مسودة" domain="[('state', '=', 'draft')]"/>
+                <group>
+                    <filter name="grp_track" string="المسار" context="{'group_by': 'track_id'}"/>
+                    <filter name="grp_teacher" string="المعلم" context="{'group_by': 'teacher_id'}"/>
+                    <filter name="grp_state" string="الحالة" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="view_fayd_enrollment_list" model="ir.ui.view">
+        <field name="name">fayd.enrollment.list</field>
+        <field name="model">fayd.enrollment</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="student_id"/>
+                <field name="guardian_id"/>
+                <field name="track_id"/>
+                <field name="teacher_id"/>
+                <field name="package_id"/>
+                <field name="start_date"/>
+                <field name="progress_pct" widget="progressbar"/>
+                <field name="state" widget="badge" decoration-success="state == 'active'" decoration-warning="state == 'paused'" decoration-info="state == 'completed'" decoration-muted="state == 'draft'"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_fayd_enrollment_form" model="ir.ui.view">
+        <field name="name">fayd.enrollment.form</field>
+        <field name="model">fayd.enrollment</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_activate" string="تفعيل الاشتراك وبناء الخريطة" type="object" class="btn-primary" invisible="state == 'active'"/>
+                    <field name="state" widget="statusbar" options="{'clickable': '1'}"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <group string="تفاصيل الاشتراك">
+                            <field name="student_id"/>
+                            <field name="guardian_id"/>
+                            <field name="track_id"/>
+                            <field name="teacher_id"/>
+                        </group>
+                        <group string="الباقة والتقدّم">
+                            <field name="package_id"/>
+                            <field name="start_date"/>
+                            <field name="progress_pct" widget="progressbar"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="خريطة المحطات والتقدّم">
+                            <field name="progress_ids">
+                                <list>
+                                    <field name="unit_id"/>
+                                    <field name="node_id"/>
+                                    <field name="is_milestone"/>
+                                    <field name="score"/>
+                                    <field name="state" widget="badge" decoration-success="state == 'completed'" decoration-info="state == 'in_progress'" decoration-muted="state == 'locked'"/>
+                                    <field name="completed_at"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="ملاحظات">
+                            <field name="notes"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="action_fayd_enrollment" model="ir.actions.act_window">
+        <field name="name">الاشتراكات — Enrollments</field>
+        <field name="res_model">fayd.enrollment</field>
+        <field name="view_mode">list,form,graph,pivot</field>
+    </record>
+
+    <record id="view_fayd_session_search" model="ir.ui.view">
+        <field name="name">fayd.session.search</field>
+        <field name="model">fayd.session</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="student_id"/>
+                <field name="teacher_id"/>
+                <field name="track_id"/>
+                <filter name="ses_sched" string="المجدولة" domain="[('state', '=', 'scheduled')]"/>
+                <filter name="ses_done" string="المكتملة" domain="[('state', '=', 'completed')]"/>
+                <filter name="ses_no_rpt" string="بدون تقرير" domain="[('has_report', '=', False)]"/>
+                <group>
+                    <filter name="grp_teacher" string="المعلم" context="{'group_by': 'teacher_id'}"/>
+                    <filter name="grp_student" string="الطالب" context="{'group_by': 'student_id'}"/>
+                    <filter name="grp_state" string="الحالة" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="view_fayd_session_list" model="ir.ui.view">
+        <field name="name">fayd.session.list</field>
+        <field name="model">fayd.session</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="scheduled_at"/>
+                <field name="student_id"/>
+                <field name="teacher_id"/>
+                <field name="track_id"/>
+                <field name="node_id"/>
+                <field name="duration_minutes"/>
+                <field name="has_report" widget="boolean"/>
+                <field name="state" widget="badge" decoration-success="state == 'completed'" decoration-info="state == 'scheduled'" decoration-danger="state == 'absent'" decoration-muted="state == 'cancelled'"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_fayd_session_form" model="ir.ui.view">
+        <field name="name">fayd.session.form</field>
+        <field name="model">fayd.session</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_complete" string="اعتماد إتمام الحلقة" type="object" class="btn-primary" invisible="state != 'scheduled'"/>
+                    <field name="state" widget="statusbar" options="{'clickable': '1'}"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <group string="تفاصيل الحلقة">
+                            <field name="enrollment_id"/>
+                            <field name="student_id"/>
+                            <field name="track_id"/>
+                            <field name="teacher_id"/>
+                            <field name="node_id"/>
+                        </group>
+                        <group string="الموعد والرابط">
+                            <field name="scheduled_at"/>
+                            <field name="duration_minutes"/>
+                            <field name="meeting_url" widget="url"/>
+                            <field name="has_report"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="تقارير الحلقة">
+                            <field name="report_ids">
+                                <list>
+                                    <field name="submitted_at"/>
+                                    <field name="attendance" widget="badge"/>
+                                    <field name="rating" widget="badge"/>
+                                    <field name="score"/>
+                                    <field name="mark_node_completed"/>
+                                    <field name="is_locked"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="view_fayd_session_calendar" model="ir.ui.view">
+        <field name="name">fayd.session.calendar</field>
+        <field name="model">fayd.session</field>
+        <field name="arch" type="xml">
+            <calendar string="جدول الحلقات" date_start="scheduled_at" color="teacher_id">
+                <field name="student_id"/>
+                <field name="teacher_id"/>
+                <field name="node_id"/>
+                <field name="state"/>
+            </calendar>
+        </field>
+    </record>
+    <record id="action_fayd_session" model="ir.actions.act_window">
+        <field name="name">الحلقات — Sessions</field>
+        <field name="res_model">fayd.session</field>
+        <field name="view_mode">list,calendar,form,graph,pivot</field>
+    </record>
+
+    <record id="view_fayd_report_search" model="ir.ui.view">
+        <field name="name">fayd.session.report.search</field>
+        <field name="model">fayd.session.report</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="student_id"/>
+                <field name="teacher_id"/>
+                <field name="node_id"/>
+                <filter name="rpt_excellent" string="تقييم ممتاز" domain="[('rating', '=', 'excellent')]"/>
+                <group>
+                    <filter name="grp_student" string="الطالب" context="{'group_by': 'student_id'}"/>
+                    <filter name="grp_teacher" string="المعلم" context="{'group_by': 'teacher_id'}"/>
+                    <filter name="grp_rating" string="التقييم" context="{'group_by': 'rating'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="view_fayd_report_list" model="ir.ui.view">
+        <field name="name">fayd.session.report.list</field>
+        <field name="model">fayd.session.report</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="submitted_at"/>
+                <field name="session_id"/>
+                <field name="student_id"/>
+                <field name="teacher_id"/>
+                <field name="node_id"/>
+                <field name="attendance" widget="badge" decoration-success="attendance == 'present'" decoration-warning="attendance == 'late'" decoration-danger="attendance == 'absent'"/>
+                <field name="rating" widget="badge" decoration-success="rating == 'excellent'" decoration-info="rating == 'very_good'" decoration-warning="rating == 'good'" decoration-danger="rating == 'needs_practice'"/>
+                <field name="score"/>
+                <field name="mark_node_completed"/>
+                <field name="is_locked"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_fayd_report_form" model="ir.ui.view">
+        <field name="name">fayd.session.report.form</field>
+        <field name="model">fayd.session.report</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_apply_progress" string="تطبيق التقدّم على الخريطة" type="object" class="btn-primary"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group string="بيانات الحلقة">
+                            <field name="session_id"/>
+                            <field name="student_id"/>
+                            <field name="teacher_id"/>
+                            <field name="node_id"/>
+                            <field name="submitted_at"/>
+                        </group>
+                        <group string="التقييم والحضور">
+                            <field name="attendance"/>
+                            <field name="rating"/>
+                            <field name="score"/>
+                            <field name="mark_node_completed"/>
+                            <field name="is_locked"/>
+                        </group>
+                    </group>
+                    <group string="التقرير التربوي">
+                        <field name="summary"/>
+                        <field name="strengths"/>
+                        <field name="homework"/>
+                        <field name="teacher_notes"/>
+                    </group>
+                    <notebook>
+                        <page string="سجل التدقيق (Audit Log)">
+                            <field name="audit_ids" readonly="1">
+                                <list>
+                                    <field name="create_date"/>
+                                    <field name="user_id"/>
+                                    <field name="action_type" widget="badge"/>
+                                    <field name="details"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="action_fayd_report" model="ir.actions.act_window">
+        <field name="name">تقارير الحلقات — Reports</field>
+        <field name="res_model">fayd.session.report</field>
+        <field name="view_mode">list,form,graph,pivot</field>
+    </record>
+
+    <!-- ==================== BOOKINGS (KANBAN + LIST + FORM + SEARCH) ==================== -->
+    <record id="view_fayd_booking_search" model="ir.ui.view">
+        <field name="name">fayd.booking.search</field>
+        <field name="model">fayd.booking</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="guardian_name"/>
+                <field name="child_name"/>
+                <field name="phone"/>
+                <field name="track_id"/>
+                <filter name="bk_new" string="طلبات جديدة" domain="[('state', '=', 'new')]"/>
+                <filter name="bk_scheduled" string="تم تحديد الموعد" domain="[('state', '=', 'scheduled')]"/>
+                <filter name="bk_enrolled" string="تم التسجيل" domain="[('state', '=', 'enrolled')]"/>
+                <group>
+                    <filter name="grp_state" string="الحالة" context="{'group_by': 'state'}"/>
+                    <filter name="grp_track" string="المسار" context="{'group_by': 'track_id'}"/>
+                    <filter name="grp_type" string="نوع الطلب" context="{'group_by': 'request_type'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="view_fayd_booking_kanban" model="ir.ui.view">
+        <field name="name">fayd.booking.kanban</field>
+        <field name="model">fayd.booking</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state">
+                <field name="name"/>
+                <field name="guardian_name"/>
+                <field name="child_name"/>
+                <field name="child_age"/>
+                <field name="phone"/>
+                <field name="track_id"/>
+                <field name="package_id"/>
+                <field name="state"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <strong class="text-primary"><field name="name"/></strong>
+                            <field name="request_type" widget="badge"/>
+                        </div>
+                        <div class="fw-bold mb-1"><field name="guardian_name"/></div>
+                        <div class="small text-muted mb-1" t-if="record.child_name.raw_value">
+                            الطالب: <field name="child_name"/> (<field name="child_age"/> سنة)
+                        </div>
+                        <div class="small mb-2" dir="ltr">📞 <field name="phone"/></div>
+                        <div class="d-flex justify-content-between align-items-center small pt-1 border-top">
+                            <span class="text-muted"><field name="track_id"/></span>
+                            <field name="state" widget="badge" decoration-warning="state == 'new'" decoration-info="state in ('contacted', 'scheduled')" decoration-success="state == 'enrolled'"/>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+    <record id="view_fayd_booking_list" model="ir.ui.view">
+        <field name="name">fayd.booking.list</field>
+        <field name="model">fayd.booking</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="request_type" widget="badge"/>
+                <field name="guardian_name"/>
+                <field name="phone"/>
+                <field name="child_name"/>
+                <field name="child_age"/>
+                <field name="track_id"/>
+                <field name="package_id"/>
+                <field name="preferred_days"/>
+                <field name="state" widget="badge" decoration-warning="state == 'new'" decoration-info="state in ('contacted', 'scheduled')" decoration-success="state == 'enrolled'" decoration-muted="state == 'closed'"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_fayd_booking_form" model="ir.ui.view">
+        <field name="name">fayd.booking.form</field>
+        <field name="model">fayd.booking</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_mark_contacted" string="تم التواصل" type="object" class="btn-secondary" invisible="state != 'new'"/>
+                    <button name="action_mark_scheduled" string="تحديد موعد تجريبي" type="object" class="btn-secondary" invisible="state not in ('new', 'contacted')"/>
+                    <button name="action_convert_to_student" string="تحويل إلى طالب واشتراك نشط" type="object" class="btn-primary" invisible="state == 'enrolled'"/>
+                    <button name="action_close" string="إغلاق" type="object" invisible="state in ('enrolled', 'closed')"/>
+                    <field name="state" widget="statusbar" options="{'clickable': '1'}"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <group string="بيانات الأسرة والطالب">
+                            <field name="request_type"/>
+                            <field name="guardian_name"/>
+                            <field name="phone"/>
+                            <field name="email"/>
+                            <field name="child_name"/>
+                            <field name="child_age"/>
+                        </group>
+                        <group string="تفاصيل المسار والباقة">
+                            <field name="track_id"/>
+                            <field name="package_id"/>
+                            <field name="teacher_id"/>
+                            <field name="preferred_days"/>
+                            <field name="student_id"/>
+                        </group>
+                    </group>
+                    <group string="ملاحظات ولي الأمر">
+                        <field name="notes" nolabel="1"/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="action_fayd_booking" model="ir.actions.act_window">
+        <field name="name">طلبات الحجز التجريبي — Bookings</field>
+        <field name="res_model">fayd.booking</field>
+        <field name="view_mode">kanban,list,form,graph,pivot</field>
+    </record>
+
+    <!-- ==================== PACKAGES, ACHIEVEMENTS, SETTINGS (AD-12/13/14) ==================== -->
+    <record id="view_fayd_package_list" model="ir.ui.view">
+        <field name="name">fayd.package.list</field>
+        <field name="model">fayd.package</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="sequence" widget="handle"/>
+                <field name="tier"/>
+                <field name="name"/>
+                <field name="weekly_sessions"/>
+                <field name="session_duration"/>
+                <field name="price"/>
+                <field name="is_featured" widget="boolean_toggle"/>
+                <field name="publish_on_website" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_fayd_package_form" model="ir.ui.view">
+        <field name="name">fayd.package.form</field>
+        <field name="model">fayd.package</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="name_en"/>
+                            <field name="tier"/>
+                            <field name="tier_en"/>
+                            <field name="price"/>
+                        </group>
+                        <group>
+                            <field name="weekly_sessions"/>
+                            <field name="session_duration"/>
+                            <field name="is_featured"/>
+                            <field name="publish_on_website"/>
+                            <field name="sequence"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="description"/>
+                        <field name="description_en"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_fayd_package" model="ir.actions.act_window">
+        <field name="name">الباقات والأسعار — Packages</field>
+        <field name="res_model">fayd.package</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="view_fayd_achievement_list" model="ir.ui.view">
+        <field name="name">fayd.achievement.list</field>
+        <field name="model">fayd.achievement</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="icon"/>
+                <field name="code"/>
+                <field name="name"/>
+                <field name="name_en"/>
+                <field name="points"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_fayd_achievement_form" model="ir.ui.view">
+        <field name="name">fayd.achievement.form</field>
+        <field name="model">fayd.achievement</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="name_en"/>
+                            <field name="code"/>
+                        </group>
+                        <group>
+                            <field name="icon"/>
+                            <field name="points"/>
+                            <field name="active"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="description"/>
+                        <field name="description_en"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_fayd_achievement" model="ir.actions.act_window">
+        <field name="name">الأوسمة والإنجازات — Achievements</field>
+        <field name="res_model">fayd.achievement</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="view_fayd_settings_list" model="ir.ui.view">
+        <field name="name">fayd.settings.list</field>
+        <field name="model">fayd.settings</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="name_en"/>
+                <field name="phone"/>
+                <field name="whatsapp"/>
+                <field name="email"/>
+                <field name="report_edit_hours"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_fayd_settings_form" model="ir.ui.view">
+        <field name="name">fayd.settings.form</field>
+        <field name="model">fayd.settings</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group string="الهوية والتواصل">
+                            <field name="name_en"/>
+                            <field name="phone"/>
+                            <field name="whatsapp"/>
+                            <field name="email"/>
+                            <field name="intro_video_url"/>
+                        </group>
+                        <group string="إعدادات التشغيل">
+                            <field name="student_login_domain"/>
+                            <field name="report_edit_hours"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="نصوص الواجهة العربية">
+                            <group>
+                                <field name="hero_title"/>
+                                <field name="hero_title_span"/>
+                                <field name="hero_lead"/>
+                                <field name="cta_title"/>
+                                <field name="cta_text"/>
+                            </group>
+                        </page>
+                        <page string="English Website Copy">
+                            <group>
+                                <field name="hero_title_en"/>
+                                <field name="hero_title_span_en"/>
+                                <field name="hero_lead_en"/>
+                                <field name="cta_title_en"/>
+                                <field name="cta_text_en"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_fayd_settings" model="ir.actions.act_window">
+        <field name="name">إعدادات الأكاديمية — Settings</field>
+        <field name="res_model">fayd.settings</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- ==================== APP MENUS (WITH BESPOKE HIGH-RES PNG ICON) ==================== -->
+    <menuitem id="menu_fayd_root" name="أكاديمية فيض" sequence="5" web_icon="fayd_academy,static/description/icon.png"/>
+    <menuitem id="menu_fayd_dashboard" name="لوحة القيادة" parent="menu_fayd_root" action="action_fayd_dashboard" sequence="1"/>
+
+    <menuitem id="menu_fayd_people" name="الأشخاص" parent="menu_fayd_root" sequence="10"/>
+    <menuitem id="menu_fayd_students" name="الطلاب" parent="menu_fayd_people" action="action_fayd_student" sequence="1"/>
+    <menuitem id="menu_fayd_teachers" name="المعلمون" parent="menu_fayd_people" action="action_fayd_teacher" sequence="2"/>
+    <menuitem id="menu_fayd_guardians" name="أولياء الأمور" parent="menu_fayd_people" action="action_fayd_guardian" sequence="3"/>
+
+    <menuitem id="menu_fayd_curriculum" name="المنهج" parent="menu_fayd_root" sequence="20"/>
+    <menuitem id="menu_fayd_tracks" name="المسارات" parent="menu_fayd_curriculum" action="action_fayd_track" sequence="1"/>
+    <menuitem id="menu_fayd_nodes" name="المحطات التعليمية" parent="menu_fayd_curriculum" action="action_fayd_node" sequence="2"/>
+    <menuitem id="menu_fayd_achievements" name="الأوسمة" parent="menu_fayd_curriculum" action="action_fayd_achievement" sequence="3"/>
+
+    <menuitem id="menu_fayd_ops" name="التشغيل" parent="menu_fayd_root" sequence="30"/>
+    <menuitem id="menu_fayd_enrollments" name="الاشتراكات" parent="menu_fayd_ops" action="action_fayd_enrollment" sequence="1"/>
+    <menuitem id="menu_fayd_sessions" name="الحلقات" parent="menu_fayd_ops" action="action_fayd_session" sequence="2"/>
+    <menuitem id="menu_fayd_reports" name="التقارير" parent="menu_fayd_ops" action="action_fayd_report" sequence="3"/>
+
+    <menuitem id="menu_fayd_web" name="الحجوزات والموقع" parent="menu_fayd_root" sequence="40" groups="fayd_academy.group_admin"/>
+    <menuitem id="menu_fayd_bookings" name="طلبات الحجز" parent="menu_fayd_web" action="action_fayd_booking" sequence="1"/>
+    <menuitem id="menu_fayd_packages" name="الباقات والأسعار" parent="menu_fayd_web" action="action_fayd_package" sequence="2"/>
+    <menuitem id="menu_fayd_settings" name="إعدادات الأكاديمية" parent="menu_fayd_web" action="action_fayd_settings" sequence="3"/>
+</odoo>

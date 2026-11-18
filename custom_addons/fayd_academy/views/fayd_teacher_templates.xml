@@ -1,0 +1,317 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ==================== DEDICATED 100% WHITE-LABEL TEACHER PORTAL (/teacher — TC-01..TC-07) ==================== -->
+    <template id="teacher_portal_page" name="Fayd Teacher Portal">
+        <html t-att-lang="fayd_lang" t-att-dir="dir_attr" t-att-class="'fayd-dark' if is_dark else ''">
+            <head>
+                <meta charset="utf-8"/>
+                <meta name="viewport" content="width=device-width, initial-scale=1"/>
+                <title><t t-out="'Teacher Portal — ' + site_name if is_en else 'بوابة المعلم — ' + site_name"/></title>
+                <link rel="icon" type="image/svg+xml" href="/fayd_academy/static/img/fayd_logo.svg"/>
+                <link rel="stylesheet" href="/fayd_academy/static/src/css/fayd_portal.css?v=5"/>
+            </head>
+            <body>
+                <header class="fp-topbar">
+                    <div class="fp-wrap fp-topbar-inner">
+                        <a class="fp-brand" href="/teacher">
+                            <img src="/fayd_academy/static/img/fayd_logo.svg" alt="Fayd Academy"/>
+                            <span><t t-out="site_name"/></span>
+                            <span class="fp-badge-role"><t t-out="'Teacher Portal' if is_en else 'بوابة المعلم'"/></span>
+                        </a>
+                        <div class="fp-top-ctrl">
+                            <a class="fp-btn" href="/"><t t-out="'Website' if is_en else 'الموقع'"/></a>
+                            <a t-if="is_admin" class="fp-btn" href="/odoo"><t t-out="'Admin ERP' if is_en else 'لوحة الإدارة'"/></a>
+                            <button type="button" id="fpLangToggle" class="fp-btn"><t t-out="'عربي' if is_en else 'EN'"/></button>
+                            <button type="button" id="fpThemeToggle" class="fp-btn" t-att-aria-label="'Toggle Theme' if is_en else 'تبديل المظهر'">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                            </button>
+                            <a class="fp-btn" href="/logout"><t t-out="'Log out' if is_en else 'خروج'"/></a>
+                        </div>
+                    </div>
+                </header>
+
+                <div class="fp-subnav">
+                    <div class="fp-wrap fp-subnav-row">
+                        <button type="button" t-attf-class="fp-tab-btn #{'active' if not selected_student else ''}" data-tab="tc_dash"><t t-out="'Dashboard' if is_en else 'لوحة المعلم'"/></button>
+                        <button type="button" t-attf-class="fp-tab-btn #{'active' if selected_student else ''}" data-tab="tc_students"><t t-out="'My Students' if is_en else 'طلابي'"/></button>
+                        <button type="button" class="fp-tab-btn" data-tab="tc_sessions"><t t-out="'Sessions' if is_en else 'الحلقات'"/></button>
+                        <button type="button" class="fp-tab-btn" data-tab="tc_reports"><t t-out="'Reports History (24h)' if is_en else 'سجل التقارير (24 ساعة)'"/></button>
+                    </div>
+                </div>
+
+                <main class="fp-wrap">
+                    <div t-if="flash_msg" class="fp-alert ok">
+                        <t t-if="flash_msg == 'session_created'"><t t-out="'Session scheduled successfully!' if is_en else 'تم إنشاء الحلقة بنجاح!'"/></t>
+                        <t t-elif="flash_msg == 'report_saved'"><t t-out="'Session report submitted &amp; progress updated!' if is_en else 'تم تسليم تقرير الحلقة وتحديث التقدّم بنجاح!'"/></t>
+                        <t t-elif="flash_msg == 'report_updated'"><t t-out="'Report updated cleanly (audit logged).' if is_en else 'تم تعديل التقرير وحفظه في سجل التدقيق.'"/></t>
+                        <t t-elif="flash_msg == 'node_completed'"><t t-out="'Learning stage marked complete &amp; next stage unlocked!' if is_en else 'تم اعتماد إتمام المحطة وفتح المحطة التالية بنجاح!'"/></t>
+                    </div>
+                    <div t-if="flash_err" class="fp-alert err"><t t-out="flash_err"/></div>
+
+                    <!-- TC-01: TEACHER DASHBOARD -->
+                    <section t-attf-class="fp-panel #{'active' if not selected_student else ''}" data-panel="tc_dash">
+                        <div class="fp-banner">
+                            <div style="display:flex; align-items:center; gap:16px; flex-wrap:wrap;">
+                                <div class="fp-avatar-circle lg"><t t-out="((pick(teacher, 'public_name', 'public_name_en', is_en) if teacher else user_name) or 'T')[:1]"/></div>
+                                <div>
+                                    <h1><t t-out="'Welcome, ' + (pick(teacher, 'public_name', 'public_name_en', is_en) if teacher else user_name) if is_en else 'مرحباً، ' + ((teacher.public_name or teacher.name) if teacher else user_name)"/></h1>
+                                    <p><t t-out="(pick(teacher, 'public_experience', 'public_experience_en', is_en) if teacher else '') or ('Manage students, sessions, reports &amp; stage mastery.' if is_en else 'إدارة طلابك، جدولة الحلقات، كتابة التقارير التربوية، واعتماد إتمام المراحل.')"/></p>
+                                </div>
+                            </div>
+                            <button type="button" class="fp-btn gold" data-open-modal="tcModalAddSession"><t t-out="'+ Add New Session' if is_en else '+ إضافة حلقة جديدة'"/></button>
+                        </div>
+
+                        <div class="fp-kpi-grid">
+                            <div class="fp-kpi"><div class="fp-kpi-val"><t t-out="kpi_students"/></div><div class="fp-kpi-lbl"><t t-out="'My Active Students' if is_en else 'طلابي النشطون'"/></div></div>
+                            <div class="fp-kpi"><div class="fp-kpi-val"><t t-out="kpi_upcoming"/></div><div class="fp-kpi-lbl"><t t-out="'Upcoming Sessions' if is_en else 'حلقات مجدولة'"/></div></div>
+                            <div class="fp-kpi"><div class="fp-kpi-val"><t t-out="kpi_pending"/></div><div class="fp-kpi-lbl"><t t-out="'Pending Reports' if is_en else 'بانتظار التقرير'"/></div></div>
+                            <div class="fp-kpi"><div class="fp-kpi-val"><t t-out="kpi_reports"/></div><div class="fp-kpi-lbl"><t t-out="'Submitted Reports' if is_en else 'تقارير مسلّمة'"/></div></div>
+                        </div>
+
+                        <div class="fp-card">
+                            <h3><t t-out="'Sessions Awaiting Report' if is_en else 'حلقات بانتظار كتابة التقرير'"/></h3>
+                            <div class="fp-table-wrap" t-if="pending_sessions">
+                                <table class="fp-table">
+                                    <thead><tr><th><t t-out="'Session' if is_en else 'الحلقة'"/></th><th><t t-out="'Student' if is_en else 'الطالب'"/></th><th><t t-out="'Track' if is_en else 'المسار'"/></th><th><t t-out="'Scheduled' if is_en else 'الموعد'"/></th><th><t t-out="'Action' if is_en else 'الإجراء'"/></th></tr></thead>
+                                    <tbody>
+                                        <t t-foreach="pending_sessions" t-as="ps">
+                                            <tr>
+                                                <td><bdi dir="ltr"><t t-out="ps.name"/></bdi></td>
+                                                <td><strong><t t-out="pick(ps.student_id, 'name', 'name_en', is_en)"/></strong></td>
+                                                <td><t t-out="pick(ps.track_id, 'name', 'name_en', is_en)"/></td>
+                                                <td><bdi dir="ltr"><t t-out="ps.scheduled_at.strftime('%Y-%m-%d %H:%M') if ps.scheduled_at else ''"/></bdi></td>
+                                                <td><button type="button" class="fp-btn primary" data-open-modal="tcModalWriteReport" t-att-data-session-id="ps.id" t-att-data-session-label="ps.name + ' — ' + ps.student_id.name"><t t-out="'Write Report' if is_en else 'كتابة التقرير'"/></button></td>
+                                            </tr>
+                                        </t>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <p t-else="" style="color:var(--muted); margin:0;"><t t-out="'All recent sessions have submitted reports!' if is_en else 'ممتاز! جميع الحلقات السابقة تم تسليم تقاريرها.'"/></p>
+                        </div>
+                    </section>
+
+                    <!-- TC-02, TC-03 & TC-06: MY STUDENTS CARDS + UNIT-GROUPED PROGRESS -->
+                    <section t-attf-class="fp-panel #{'active' if selected_student else ''}" data-panel="tc_students">
+                        <div class="fp-stu-grid" style="margin-bottom:24px;">
+                            <t t-foreach="student_cards" t-as="sc">
+                                <t t-set="enr" t-value="sc['enrollment']"/>
+                                <t t-set="st" t-value="sc['student']"/>
+                                <div class="fp-stu-card">
+                                    <div style="display:flex; align-items:center; gap:12px;">
+                                        <div class="fp-avatar-circle"><t t-out="(pick(st, 'name', 'name_en', is_en) or 'S')[:1]"/></div>
+                                        <div>
+                                            <strong style="font-size:1.05rem;"><t t-out="pick(st, 'name', 'name_en', is_en)"/></strong>
+                                            <div style="font-size:0.82rem; color:var(--muted);"><t t-out="pick(enr.track_id, 'name', 'name_en', is_en)"/></div>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div style="display:flex; justify-content:space-between; font-size:0.84rem; font-weight:700; margin-bottom:5px;">
+                                            <span><t t-out="'Path Progress' if is_en else 'التقدّم في المراحل'"/></span>
+                                            <span style="color:var(--primary);"><t t-out="enr.progress_pct"/>%</span>
+                                        </div>
+                                        <div class="fp-pbar"><div class="fp-pbar-fill" t-attf-style="width:#{enr.progress_pct}%;"/></div>
+                                    </div>
+                                    <div style="font-size:0.84rem; color:var(--muted);">
+                                        <t t-if="sc['current_node']"><t t-out="'Current Stage: ' if is_en else 'المحطة الحالية: '"/><strong style="color:var(--gold);"><t t-out="pick(sc['current_node'], 'name', 'name_en', is_en)"/></strong></t>
+                                        <t t-else=""><t t-out="'All stages completed!' if is_en else 'أتم جميع المراحل!'"/></t>
+                                    </div>
+                                    <div style="display:flex; justify-content:space-between; align-items:center; padding-top:10px; border-top:1px dashed var(--line);">
+                                        <span style="font-size:0.8rem; color:var(--muted);"><t t-out="sc['reports_count']"/> <t t-out="'reports' if is_en else 'تقارير'"/></span>
+                                        <a class="fp-btn primary" t-attf-href="/teacher?student_id=#{st.id}"><t t-out="'Manage Stages' if is_en else 'إدارة المراحل'"/></a>
+                                    </div>
+                                </div>
+                            </t>
+                        </div>
+
+                        <!-- TC-03 & TC-06: Unit-Grouped Progress Manager for Selected Student -->
+                        <t t-if="selected_student">
+                            <div class="fp-card">
+                                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:16px;">
+                                    <h2 style="margin:0;"><t t-out="'Learning Stages — ' + pick(selected_student, 'name', 'name_en', is_en) if is_en else 'إدارة المراحل — ' + selected_student.name"/></h2>
+                                    <span class="fp-tag gold"><t t-out="selected_enr.progress_pct if selected_enr else 0"/>%</span>
+                                </div>
+                                <t t-foreach="selected_units" t-as="su">
+                                    <h4 style="color:var(--primary); margin:16px 0 8px; padding-bottom:6px; border-bottom:1px solid var(--line);"><t t-out="su['title']"/></h4>
+                                    <div class="fp-table-wrap">
+                                        <table class="fp-table">
+                                            <thead><tr><th><t t-out="'Stage' if is_en else 'المحطة'"/></th><th><t t-out="'Status' if is_en else 'الحالة'"/></th><th><t t-out="'Score' if is_en else 'الدرجة'"/></th><th><t t-out="'Action' if is_en else 'الإجراء'"/></th></tr></thead>
+                                            <tbody>
+                                                <t t-foreach="su['items']" t-as="pr">
+                                                    <tr>
+                                                        <td><strong><t t-out="pick(pr.node_id, 'name', 'name_en', is_en)"/></strong></td>
+                                                        <td><span t-attf-class="fp-tag #{'ok' if pr.state=='completed' else ('gold' if pr.state=='in_progress' else 'muted')}">
+                                                            <t t-if="pr.state == 'completed'"><t t-out="'Mastered' if is_en else 'مكتملة'"/></t>
+                                                            <t t-elif="pr.state == 'in_progress'"><t t-out="'In Progress' if is_en else 'جاري التعلم'"/></t>
+                                                            <t t-else=""><t t-out="'Locked' if is_en else 'مغلقة'"/></t>
+                                                        </span></td>
+                                                        <td><t t-out="pr.score"/>%</td>
+                                                        <td>
+                                                            <t t-if="pr.state == 'in_progress'">
+                                                                <form method="post" action="/teacher/progress/complete" style="display:inline-flex; gap:6px; align-items:center; flex-wrap:wrap;">
+                                                                    <input type="hidden" name="csrf_token" t-att-value="csrf_token"/>
+                                                                    <input type="hidden" name="progress_id" t-att-value="pr.id"/>
+                                                                    <input type="hidden" name="student_id" t-att-value="selected_student.id"/>
+                                                                    <input type="number" name="score" value="95" min="0" max="100" style="width:68px; padding:5px 8px; border-radius:6px; border:1px solid var(--line); background:var(--bg); color:var(--ink);"/>
+                                                                    <button type="submit" class="fp-btn primary"><t t-out="'Mark Mastered' if is_en else 'اعتماد الإتقان'"/></button>
+                                                                </form>
+                                                            </t>
+                                                            <span t-elif="pr.state == 'completed'" style="color:var(--primary); font-weight:700;">✓</span>
+                                                            <span t-else="" style="color:var(--muted);"><t t-out="'Locked' if is_en else 'مغلقة'"/></span>
+                                                        </td>
+                                                    </tr>
+                                                </t>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </t>
+                            </div>
+                        </t>
+                    </section>
+
+                    <!-- TC-04: SESSIONS LIST -->
+                    <section class="fp-panel" data-panel="tc_sessions">
+                        <div class="fp-card">
+                            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+                                <h2 style="margin:0;"><t t-out="'All My Sessions' if is_en else 'سجل الحلقات'"/></h2>
+                                <button type="button" class="fp-btn gold" data-open-modal="tcModalAddSession"><t t-out="'+ Add Session' if is_en else '+ إضافة حلقة'"/></button>
+                            </div>
+                            <div class="fp-table-wrap">
+                                <table class="fp-table">
+                                    <thead><tr><th><t t-out="'Ref' if is_en else 'المرجع'"/></th><th><t t-out="'Student' if is_en else 'الطالب'"/></th><th><t t-out="'Scheduled' if is_en else 'الموعد'"/></th><th><t t-out="'Status' if is_en else 'الحالة'"/></th><th><t t-out="'Report' if is_en else 'التقرير'"/></th></tr></thead>
+                                    <tbody>
+                                        <t t-foreach="sessions" t-as="s">
+                                            <tr>
+                                                <td><bdi dir="ltr"><t t-out="s.name"/></bdi></td>
+                                                <td><t t-out="pick(s.student_id, 'name', 'name_en', is_en)"/></td>
+                                                <td><bdi dir="ltr"><t t-out="s.scheduled_at.strftime('%Y-%m-%d %H:%M') if s.scheduled_at else ''"/></bdi></td>
+                                                <td><span class="fp-tag ok">
+                                                    <t t-if="s.state == 'scheduled'"><t t-out="'Scheduled' if is_en else 'مجدولة'"/></t>
+                                                    <t t-elif="s.state == 'completed'"><t t-out="'Completed' if is_en else 'مكتملة'"/></t>
+                                                    <t t-elif="s.state == 'absent'"><t t-out="'Absent' if is_en else 'غائب'"/></t>
+                                                    <t t-else=""><t t-out="'Cancelled' if is_en else 'ملغاة'"/></t>
+                                                </span></td>
+                                                <td>
+                                                    <span t-if="s.has_report" class="fp-tag ok"><t t-out="'Submitted' if is_en else 'مسلّم'"/></span>
+                                                    <button t-else="" type="button" class="fp-btn primary" data-open-modal="tcModalWriteReport" t-att-data-session-id="s.id" t-att-data-session-label="s.name + ' — ' + s.student_id.name"><t t-out="'Write Report' if is_en else 'كتابة تقرير'"/></button>
+                                                </td>
+                                            </tr>
+                                        </t>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- TC-07: REPORTS HISTORY WITH 24H REMAINING COUNTDOWN -->
+                    <section class="fp-panel" data-panel="tc_reports">
+                        <div class="fp-card">
+                            <h2><t t-out="'Reports History (Editable within 24 hours)' if is_en else 'سجل التقارير (قابل للتعديل خلال 24 ساعة)'"/></h2>
+                            <div class="fp-table-wrap">
+                                <table class="fp-table">
+                                    <thead><tr><th><t t-out="'Student' if is_en else 'الطالب'"/></th><th><t t-out="'Date' if is_en else 'التاريخ'"/></th><th><t t-out="'Score' if is_en else 'الدرجة'"/></th><th><t t-out="'Summary' if is_en else 'الملخص'"/></th><th><t t-out="'Edit Window' if is_en else 'نافذة التعديل'"/></th></tr></thead>
+                                    <tbody>
+                                        <t t-foreach="report_rows" t-as="rr">
+                                            <t t-set="r" t-value="rr['rec']"/>
+                                            <tr>
+                                                <td><strong><t t-out="pick(r.student_id, 'name', 'name_en', is_en)"/></strong></td>
+                                                <td><bdi dir="ltr"><t t-out="r.submitted_at.strftime('%Y-%m-%d %H:%M') if r.submitted_at else ''"/></bdi></td>
+                                                <td><span class="fp-tag ok"><t t-out="r.score"/>%</span></td>
+                                                <td><t t-out="(r.summary or '')[:70]"/></td>
+                                                <td>
+                                                    <t t-if="not r.is_locked or is_admin">
+                                                        <button type="button" class="fp-btn" data-open-modal="tcModalEditReport" t-att-data-report-id="r.id" t-att-data-report-rating="r.rating or 'excellent'" t-att-data-report-summary="r.summary or ''" t-att-data-report-homework="r.homework or ''" t-att-data-report-score="r.score">
+                                                            <t t-out="'Edit (' + str(rr['remaining_hours']) + 'h left)' if is_en else 'تعديل (متبقي ' + str(rr['remaining_hours']) + ' س)'"/>
+                                                        </button>
+                                                    </t>
+                                                    <span t-else="" class="fp-tag muted"><t t-out="'Locked (24h+)' if is_en else 'مغلق (بعد 24 ساعة)'"/></span>
+                                                </td>
+                                            </tr>
+                                        </t>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Modal: Add Session (TC-04) -->
+                    <div id="tcModalAddSession" class="fp-modal-bg">
+                        <div class="fp-modal-box">
+                            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+                                <h3 style="margin:0;"><t t-out="'Add New Session' if is_en else 'إضافة حلقة جديدة'"/></h3>
+                                <button type="button" class="fp-btn" data-close-modal="1">✕</button>
+                            </div>
+                            <form method="post" action="/teacher/session/create">
+                                <input type="hidden" name="csrf_token" t-att-value="csrf_token"/>
+                                <div class="fp-field">
+                                    <label><t t-out="'Student &amp; Track *' if is_en else 'الطالب والمسار *'"/></label>
+                                    <select name="enrollment_id" required="required">
+                                        <t t-foreach="enrollments" t-as="enr">
+                                            <option t-att-value="enr.id"><t t-out="enr.student_id.name"/> — <t t-out="enr.track_id.name"/></option>
+                                        </t>
+                                    </select>
+                                </div>
+                                <div class="fp-field"><label><t t-out="'Date &amp; Time *' if is_en else 'تاريخ ووقت الحلقة *'"/></label><input type="datetime-local" name="scheduled_at" required="required"/></div>
+                                <div class="fp-field"><label><t t-out="'Duration (Minutes)' if is_en else 'المدة (بالدقائق)'"/></label><input type="number" name="duration_minutes" value="40" min="15" max="120"/></div>
+                                <div class="fp-field"><label><t t-out="'Meeting Link (Zoom/Meet)' if is_en else 'رابط الحلقة (اختياري)'"/></label><input type="url" name="meeting_url" dir="ltr" placeholder="https://meet.google.com/..."/></div>
+                                <button type="submit" class="fp-btn gold" style="width:100%;"><t t-out="'Create Session' if is_en else 'حفظ الحلقة'"/></button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Modal: Write Session Report (TC-05) -->
+                    <div id="tcModalWriteReport" class="fp-modal-bg">
+                        <div class="fp-modal-box">
+                            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                                <h3 style="margin:0;"><t t-out="'Submit Session Report' if is_en else 'كتابة تقرير الحلقة'"/></h3>
+                                <button type="button" class="fp-btn" data-close-modal="1">✕</button>
+                            </div>
+                            <div data-session-label="1" style="font-size:0.86rem; color:var(--gold); font-weight:700; margin-bottom:12px;"></div>
+                            <form method="post" action="/teacher/report/submit">
+                                <input type="hidden" name="csrf_token" t-att-value="csrf_token"/>
+                                <input type="hidden" name="session_id" value=""/>
+                                <div class="fp-field"><label><t t-out="'Attendance' if is_en else 'الحضور'"/></label><select name="attendance"><option value="present"><t t-out="'Present' if is_en else 'حاضر'"/></option><option value="late"><t t-out="'Late' if is_en else 'متأخر'"/></option><option value="absent"><t t-out="'Absent' if is_en else 'غائب'"/></option></select></div>
+                                <div class="fp-field"><label><t t-out="'Rating' if is_en else 'التقييم'"/></label><select name="rating"><option value="excellent"><t t-out="'Excellent' if is_en else 'ممتاز'"/></option><option value="very_good"><t t-out="'Very Good' if is_en else 'جيد جداً'"/></option><option value="good"><t t-out="'Good' if is_en else 'جيد'"/></option><option value="needs_practice"><t t-out="'Needs Practice' if is_en else 'يحتاج مراجعة'"/></option></select></div>
+                                <div class="fp-field"><label><t t-out="'Score (0-100)' if is_en else 'الدرجة (من 100)'"/></label><input type="number" name="score" value="95" min="0" max="100"/></div>
+                                <div class="fp-field"><label><t t-out="'Session Summary *' if is_en else 'ما تم إنجازه في الحلقة *'"/></label><textarea name="summary" rows="3" required="required"></textarea></div>
+                                <div class="fp-field"><label><t t-out="'Strengths' if is_en else 'نقاط التميز'"/></label><input type="text" name="strengths"/></div>
+                                <div class="fp-field"><label><t t-out="'Homework' if is_en else 'الواجب القادم'"/></label><textarea name="homework" rows="2"></textarea></div>
+                                <div class="fp-field"><label><input type="checkbox" name="mark_node_completed" value="1" style="width:auto; margin-inline-end:6px;"/> <t t-out="'Approve stage completion &amp; unlock next' if is_en else 'اعتماد إتمام المحطة وفتح التالية'"/></label></div>
+                                <button type="submit" class="fp-btn gold" style="width:100%;"><t t-out="'Submit Report' if is_en else 'تسليم التقرير'"/></button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Modal: Edit Report within 24h (TC-07) -->
+                    <div id="tcModalEditReport" class="fp-modal-bg">
+                        <div class="fp-modal-box">
+                            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                                <h3 style="margin:0;"><t t-out="'Edit Session Report' if is_en else 'تعديل تقرير الحلقة'"/></h3>
+                                <button type="button" class="fp-btn" data-close-modal="1">✕</button>
+                            </div>
+                            <form method="post" action="/teacher/report/edit">
+                                <input type="hidden" name="csrf_token" t-att-value="csrf_token"/>
+                                <input type="hidden" name="report_id" value=""/>
+                                <div class="fp-field"><label><t t-out="'Rating' if is_en else 'التقييم'"/></label><select name="rating"><option value="excellent"><t t-out="'Excellent' if is_en else 'ممتاز'"/></option><option value="very_good"><t t-out="'Very Good' if is_en else 'جيد جداً'"/></option><option value="good"><t t-out="'Good' if is_en else 'جيد'"/></option><option value="needs_practice"><t t-out="'Needs Practice' if is_en else 'يحتاج مراجعة'"/></option></select></div>
+                                <div class="fp-field"><label><t t-out="'Score (0-100)' if is_en else 'الدرجة'"/></label><input type="number" name="score" min="0" max="100"/></div>
+                                <div class="fp-field"><label><t t-out="'Summary *' if is_en else 'الملخص *'"/></label><textarea name="summary" rows="3" required="required"></textarea></div>
+                                <div class="fp-field"><label><t t-out="'Homework' if is_en else 'الواجب'"/></label><textarea name="homework" rows="2"></textarea></div>
+                                <button type="submit" class="fp-btn gold" style="width:100%;"><t t-out="'Save Changes' if is_en else 'حفظ التعديلات'"/></button>
+                            </form>
+                        </div>
+                    </div>
+                </main>
+                <footer class="fp-footer">
+                    <div class="fp-wrap fp-footer-inner">
+                        <div><t t-out="'© 2026 ' + site_name + ' — Certified Teacher Portal' if is_en else '© 2026 ' + site_name + ' — بوابة المعلمين المعتمدين'"/></div>
+                        <div class="fp-footer-links">
+                            <a href="/"><t t-out="'Home' if is_en else 'الموقع الرئيسي'"/></a>
+                            <a href="/tracks"><t t-out="'Tracks' if is_en else 'المسارات'"/></a>
+                            <a href="/contact"><t t-out="'Support' if is_en else 'الدعم الفني'"/></a>
+                        </div>
+                    </div>
+                </footer>
+                <script src="/fayd_academy/static/src/js/fayd_teacher.js?v=4"></script>
+            </body>
+        </html>
+    </template>
+</odoo>

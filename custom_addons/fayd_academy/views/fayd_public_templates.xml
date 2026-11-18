@@ -1,0 +1,827 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ==================== SHARED STANDALONE PUBLIC LAYOUT (100% White-Label, ZERO Odoo Chrome!) ==================== -->
+    <template id="fayd_public_layout" name="Fayd Academy Public Base Layout">
+        <html t-att-lang="fayd_lang" t-att-dir="dir_attr" t-att-class="'fayd-dark' if is_dark else ''">
+            <head>
+                <meta charset="utf-8"/>
+                <meta name="viewport" content="width=device-width, initial-scale=1"/>
+                <title><t t-out="site_name"/> | <t t-out="'E-Learning &amp; Academic Progress Platform' if is_en else 'منصة التعليم الإلكتروني والمتابعة الأكاديمية'"/></title>
+                <link rel="icon" type="image/svg+xml" href="/fayd_academy/static/img/fayd_logo.svg"/>
+                <link rel="stylesheet" href="/fayd_academy/static/src/css/fayd_public.css?v=8"/>
+            </head>
+            <body>
+                <!-- Sticky Rectangular Navbar -->
+                <header class="fayd-topbar">
+                    <div class="fayd-wrap fayd-topbar-inner">
+                        <a class="fayd-brand" href="/">
+                            <img class="fayd-logo-img" src="/fayd_academy/static/img/fayd_logo.svg" alt="Fayd Academy"/>
+                            <span><t t-out="site_name"/></span>
+                        </a>
+
+                        <nav class="fayd-nav-center" t-att-aria-label="'Site Navigation' if is_en else 'صفحات الموقع'">
+                            <a t-attf-class="fayd-nav-item #{'active' if active_page == 'home' else ''}" href="/"><t t-out="'Home' if is_en else 'الرئيسية'"/></a>
+                            <a t-attf-class="fayd-nav-item #{'active' if active_page == 'tracks' else ''}" href="/tracks"><t t-out="'Tracks' if is_en else 'المسارات'"/></a>
+                            <a t-attf-class="fayd-nav-item #{'active' if active_page == 'teachers' else ''}" href="/teachers"><t t-out="'Teachers' if is_en else 'المعلمون'"/></a>
+                            <a t-attf-class="fayd-nav-item #{'active' if active_page == 'packages' else ''}" href="/packages"><t t-out="'Packages' if is_en else 'الباقات'"/></a>
+                            <a t-attf-class="fayd-nav-item #{'active' if active_page == 'booking' else ''}" href="/booking"><t t-out="'Book Trial' if is_en else 'احجز تجربة'"/></a>
+                            <a t-attf-class="fayd-nav-item #{'active' if active_page == 'contact' else ''}" href="/contact"><t t-out="'Contact' if is_en else 'تواصل معنا'"/></a>
+                        </nav>
+
+                        <div class="fayd-nav-controls">
+                            <button type="button" id="faydLangToggle" class="fayd-icon-btn" t-att-title="'Switch Language' if is_en else 'تغيير اللغة'">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                                <span id="faydLangLbl"><t t-out="'عربي' if is_en else 'EN'"/></span>
+                            </button>
+
+                            <button type="button" id="faydThemeToggle" class="fayd-icon-btn" t-att-aria-label="'Toggle Theme' if is_en else 'تبديل المظهر'">
+                                <svg id="faydMoonIc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                                <svg id="faydSunIc" style="display:none;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+                            </button>
+
+                            <t t-if="is_logged_in">
+                                <a class="fayd-user-chip" t-att-href="portal_url">
+                                    <span class="fayd-user-chip-av"><t t-out="user_initial"/></span>
+                                    <span><t t-out="portal_label"/></span>
+                                </a>
+                                <a class="fayd-cta-btn ghost sm" href="/logout"><t t-out="'Log out' if is_en else 'خروج'"/></a>
+                            </t>
+                            <t t-else="">
+                                <a class="fayd-cta-btn ghost sm" href="/login"><t t-out="'Log in' if is_en else 'تسجيل الدخول'"/></a>
+                                <a class="fayd-cta-btn gold sm" href="/signup"><t t-out="'Create Account' if is_en else 'أنشئ حسابك'"/></a>
+                            </t>
+                        </div>
+                    </div>
+                </header>
+
+                <!-- Page Body -->
+                <main>
+                    <t t-out="0"/>
+                </main>
+
+                <!-- Crown Curved Divider + Architectural 4-Column Footer -->
+                <div class="fayd-div fayd-div-sm fayd-div-bg" aria-hidden="true">
+                    <svg viewBox="0 0 1440 50" preserveAspectRatio="none">
+                        <path class="fayd-fill-footer" d="M0,38 Q720,-6 1440,38 L1440,50 L0,50 Z"/>
+                        <path class="fayd-stroke-gold" d="M0,38 Q720,-6 1440,38"/>
+                    </svg>
+                </div>
+                <footer class="fayd-footer fayd-geo-dark">
+                    <div class="fayd-wrap">
+                        <div class="fayd-footer-grid">
+                            <div>
+                                <div style="display:flex; align-items:center; gap:10px; margin-bottom:12px;">
+                                    <img class="fayd-logo-img" src="/fayd_academy/static/img/fayd_logo.svg" alt="Fayd Academy"/>
+                                    <strong style="font-family:'El Messiri',sans-serif; font-size:1.22rem; color:#fff;"><t t-out="site_name"/></strong>
+                                </div>
+                                <p style="margin:0 0 10px; line-height:1.8;">
+                                    <t t-out="'A specialized online academy teaching Quran memorization, Arabic literacy, and Islamic studies for children with calm pedagogy and organized digital tracking.' if is_en else 'منصة تعليمية متخصصة في تحفيظ القرآن الكريم وتأسيس اللغة العربية والعلوم الشرعية للأطفال بأسلوب تربوي هادئ ومتابعة رقمية منظّمة.'"/>
+                                </p>
+                                <div style="color:#e8ca82; font-family:'El Messiri',serif; font-size:0.94rem;">
+                                    <t t-out="'“The best among you are those who learn the Quran and teach it.”' if is_en else '«خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ»'"/>
+                                </div>
+                            </div>
+                            <div>
+                                <h4><t t-out="'Platform' if is_en else 'المنصة'"/></h4>
+                                <ul>
+                                    <li><a href="/"><t t-out="'Home' if is_en else 'الرئيسية'"/></a></li>
+                                    <li><a href="/tracks"><t t-out="'Academic Tracks' if is_en else 'المسارات الأكاديمية'"/></a></li>
+                                    <li><a href="/teachers"><t t-out="'Certified Teachers' if is_en else 'نخبة المعلمين'"/></a></li>
+                                    <li><a href="/packages"><t t-out="'Packages &amp; Pricing' if is_en else 'الباقات والأسعار'"/></a></li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4><t t-out="'Portals &amp; Admissions' if is_en else 'البوابات والقبول'"/></h4>
+                                <ul>
+                                    <li><a href="/booking"><t t-out="'Book Free Trial' if is_en else 'احجز حصة تجريبية'"/></a></li>
+                                    <li><a href="/login"><t t-out="'Sign In (All Accounts)' if is_en else 'تسجيل الدخول'"/></a></li>
+                                    <li><a href="/signup"><t t-out="'Create New Account' if is_en else 'أنشئ حسابك الجديد'"/></a></li>
+                                    <li><a href="/contact"><t t-out="'Contact Us' if is_en else 'تواصل معنا'"/></a></li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4><t t-out="'Contact Us' if is_en else 'تواصل معنا'"/></h4>
+                                <ul>
+                                    <li><a t-attf-href="https://wa.me/#{wa_num}" target="_blank" rel="noopener noreferrer"><t t-out="'Academy WhatsApp' if is_en else 'واتساب الأكاديمية'"/></a></li>
+                                    <li><a t-attf-href="tel:#{phone_num}"><bdi dir="ltr"><t t-out="phone_num"/></bdi></a></li>
+                                    <li><t t-out="'Sat – Thu (9 AM – 10 PM)' if is_en else 'السبت – الخميس (9 ص – 10 م)'"/></li>
+                                    <li><t t-out="'Educational oversight &amp; full family privacy' if is_en else 'إشراف تربوي وأمان كامل للأسرة'"/></li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="fayd-footer-bottom">
+                            <div><t t-out="'© 2026 Fayd Academy — All Rights Reserved' if is_en else '© 2026 أكاديمية فيض — جميع الحقوق محفوظة'"/></div>
+                            <div><t t-out="'E-Learning &amp; Academic Progress Platform' if is_en else 'منصة التعليم الإلكتروني والمتابعة الأكاديمية'"/></div>
+                        </div>
+                    </div>
+                </footer>
+
+                <!-- Crisp Official WhatsApp Button -->
+                <a class="fayd-wa-float" t-attf-href="https://wa.me/#{wa_num}" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+                    <svg viewBox="0 0 24 24"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.04 0C5.47 0 .12 5.35.12 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.29-1.65a11.9 11.9 0 0 0 5.75 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.45-8.42zM12.05 21.8a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.85 9.85 0 0 1-1.52-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.89 9.88zm5.42-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/></svg>
+                </a>
+                <script src="/fayd_academy/static/src/js/fayd_public.js?v=8"></script>
+            </body>
+        </html>
+    </template>
+
+    <!-- ==================== PB-01: HOME (/) ==================== -->
+    <template id="page_home" name="Fayd Home Page">
+        <t t-call="fayd_academy.fayd_public_layout">
+            <section class="fayd-hero">
+                <div class="fayd-wrap">
+                    <div class="fayd-hero-split">
+                        <div>
+                            <div class="fayd-trust-tag">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+                                <span><t t-out="'Every teacher\'s credentials &amp; Ijazah are vetted by our administration' if is_en else 'كل معلم تراجع الإدارة مؤهلاته وإجازته قبل أن يدرّس'"/></span>
+                            </div>
+                            <h1>
+                                <span><t t-out="pick(cfg, 'hero_title', 'hero_title_en', is_en, 'نغرس الإيمان')"/></span>
+                                <span> </span>
+                                <span class="fayd-h1-gold"><t t-out="pick(cfg, 'hero_title_span', 'hero_title_span_en', is_en, 'ونُنمّي المعرفة')"/></span>
+                            </h1>
+                            <p class="fayd-hero-lead"><t t-out="pick(cfg, 'hero_lead', 'hero_lead_en', is_en, '')"/></p>
+                            <div class="fayd-hero-actions">
+                                <a class="fayd-cta-btn gold" href="/booking"><t t-out="'Book Free Trial Session' if is_en else 'احجز حصة تجريبية مجانية'"/></a>
+                                <a class="fayd-cta-btn outline-light" href="/tracks"><t t-out="'Explore Tracks' if is_en else 'تعرّف على المسارات'"/></a>
+                            </div>
+                            <div class="fayd-hero-stats">
+                                <div class="fayd-hero-stat"><strong><t t-out="'1-on-1' if is_en else '١ على ١'"/></strong><span><t t-out="'Private Live Sessions' if is_en else 'حلقات فردية مباشرة'"/></span></div>
+                                <div class="fayd-hero-stat"><strong>100%</strong><span><t t-out="'Vetted Certified Teachers' if is_en else 'معلمون مجازون'"/></span></div>
+                                <div class="fayd-hero-stat"><strong><t t-out="'Live' if is_en else 'مباشر'"/></strong><span><t t-out="'Interactive Learning Map' if is_en else 'خريطة تعلّم وتقارير'"/></span></div>
+                            </div>
+                        </div>
+
+                        <div class="fayd-video-frame-outer">
+                            <div class="fayd-video-card fayd-geo-dark">
+                                <div id="faydVideoPoster" class="fayd-video-poster">
+                                    <div class="fayd-video-poster-inner">
+                                        <div class="fayd-video-brand">
+                                            <img src="/fayd_academy/static/img/fayd_logo.svg" alt="Fayd Academy"/>
+                                            <span><t t-out="site_name"/></span>
+                                        </div>
+                                        <div class="fayd-video-hadith"><t t-out="'“The best among you are those who learn the Quran and teach it.”' if is_en else '«خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ»'"/></div>
+                                        <button type="button" id="faydPlayIntroBtn" class="fayd-play-btn">
+                                            <svg viewBox="0 0 24 24"><polygon points="6,4 20,12 6,20"/></svg>
+                                            <span><t t-out="'Watch Intro Video' if is_en else 'شاهد الفيديو التعريفي'"/></span>
+                                        </button>
+                                        <div class="fayd-video-cap"><t t-out="'Discover Fayd Academy in 35 seconds' if is_en else 'تعرّف على أكاديمية فيض في ٣٥ ثانية'"/></div>
+                                    </div>
+                                </div>
+                                <video id="faydIntroVideo" class="fayd-video-el" controls="controls" playsinline="playsinline" preload="none" t-att-data-src="intro_video_url"/>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <div class="fayd-div fayd-div-hero" aria-hidden="true"><svg viewBox="0 0 1440 72" preserveAspectRatio="none"><path class="fayd-fill-bg" d="M0,30 C360,78 1080,-10 1440,36 L1440,72 L0,72 Z"/><path class="fayd-stroke-gold" d="M0,30 C360,78 1080,-10 1440,36"/></svg></div>
+
+            <!-- 4-Step Journey -->
+            <section class="fayd-sec">
+                <div class="fayd-wrap">
+                    <div class="fayd-sec-head">
+                        <span class="fayd-sec-eyebrow"><t t-out="'Clear &amp; Structured Journey' if is_en else 'رحلة منظّمة وواضحة'"/></span>
+                        <h2><t t-out="'How Fayd Academy Works' if is_en else 'كيف تعمل أكاديمية فيض؟'"/></h2>
+                        <div class="fayd-ornament" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12,1 14.8,8.5 22.5,12 14.8,15.5 12,23 9.2,15.5 1.5,12 9.2,8.5"/></svg></div>
+                    </div>
+                    <div class="fayd-grid4">
+                        <div class="fayd-card-clean"><span class="fayd-step-num"><t t-out="'1' if is_en else '١'"/></span><h3><t t-out="'Book a Free Assessment' if is_en else 'احجز حصة تقييم مجانية'"/></h3><p><t t-out="'Share your child\'s age and preferred track in under a minute.' if is_en else 'سجّل بيانات طفلك وعمره ومساره المطلوب في أقل من دقيقة.'"/></p></div>
+                        <div class="fayd-card-clean"><span class="fayd-step-num"><t t-out="'2' if is_en else '٢'"/></span><h3><t t-out="'Match Teacher &amp; Schedule' if is_en else 'اختيار المعلم والمواعيد'"/></h3><p><t t-out="'We assign a vetted teacher and set flexible family-friendly times.' if is_en else 'نرشّح المعلم الأنسب لطفلك ونحدد المواعيد المرنة التي تناسب أسرتكم.'"/></p></div>
+                        <div class="fayd-card-clean"><span class="fayd-step-num"><t t-out="'3' if is_en else '٣'"/></span><h3><t t-out="'Activate Student Portal' if is_en else 'تفعيل بوابة الطالب'"/></h3><p><t t-out="'Receive a private Student Code to open the interactive learning path.' if is_en else 'يحصل الطفل على كود دخول خاص وخريطة تعلّم تفاعلية متدرجة.'"/></p></div>
+                        <div class="fayd-card-clean"><span class="fayd-step-num"><t t-out="'4' if is_en else '٤'"/></span><h3><t t-out="'Verified Reports &amp; Badges' if is_en else 'تقارير وشهادات موثّقة'"/></h3><p><t t-out="'Track every session report, homework, and milestone certificate.' if is_en else 'تقرير واضح بعد كل حلقة لولي الأمر وأوسمة وشهادات إنجاز.'"/></p></div>
+                    </div>
+                </div>
+            </section>
+            <div class="fayd-div fayd-div-bg" aria-hidden="true"><svg viewBox="0 0 1440 60" preserveAspectRatio="none"><polygon class="fayd-fill-alt" points="0,48 1440,6 1440,60 0,60"/><line class="fayd-stroke-gold" x1="0" y1="48" x2="1440" y2="6"/></svg></div>
+
+            <!-- Academic Tracks -->
+            <section class="fayd-sec fayd-sec-alt fayd-geo-light">
+                <div class="fayd-wrap">
+                    <div class="fayd-sec-head">
+                        <span class="fayd-sec-eyebrow"><t t-out="'Structured Curricula' if is_en else 'مناهج متدرجة للأطفال'"/></span>
+                        <h2><t t-out="'Our Academic Tracks' if is_en else 'مساراتنا التعليمية'"/></h2>
+                        <div class="fayd-ornament" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12,1 14.8,8.5 22.5,12 14.8,15.5 12,23 9.2,15.5 1.5,12 9.2,8.5"/></svg></div>
+                    </div>
+                    <div class="fayd-grid3">
+                        <t t-foreach="tracks" t-as="trk">
+                            <div class="fayd-card-clean">
+                                <span class="fayd-ic-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>
+                                <h3><t t-out="pick(trk, 'name', 'name_en', is_en)"/></h3>
+                                <p><t t-out="pick(trk, 'description', 'description_en', is_en, 'A structured track tailored to your child.' if is_en else 'مسار تعليمي منظم بخطوات واضحة تناسب عمر الطفل.')"/></p>
+                                <div class="fayd-card-foot">
+                                    <span style="font-size:0.84rem; color:var(--gold); font-weight:700;" t-if="trk.total_nodes">
+                                        <t t-if="is_en"><t t-out="trk.total_nodes"/> Learning Nodes</t>
+                                        <t t-else=""><t t-out="trk.total_nodes"/> محطات تعليمية</t>
+                                    </span>
+                                    <a class="fayd-pick-pkg" t-attf-href="/booking?track=#{trk.id}"><t t-out="'Enroll in Track' if is_en else 'سجّل في المسار'"/></a>
+                                </div>
+                            </div>
+                        </t>
+                    </div>
+                    <div style="text-align:center; margin-top:26px;">
+                        <a class="fayd-cta-btn ghost" href="/tracks"><t t-out="'View All Academic Tracks' if is_en else 'استعراض جميع المسارات الأكاديمية'"/></a>
+                    </div>
+                </div>
+            </section>
+            <div class="fayd-div fayd-div-alt" aria-hidden="true"><svg viewBox="0 0 1440 64" preserveAspectRatio="none"><path class="fayd-fill-bg" d="M0,18 C420,68 1020,-8 1440,38 L1440,64 L0,64 Z"/><path class="fayd-stroke-gold" d="M0,18 C420,68 1020,-8 1440,38"/></svg></div>
+
+            <!-- Parent Dashboard & Progress Preview -->
+            <section class="fayd-sec">
+                <div class="fayd-wrap">
+                    <div class="fayd-feature-split">
+                        <div>
+                            <span class="fayd-sec-eyebrow"><t t-out="'Organized Follow-Up' if is_en else 'متابعة منظّمة وواضحة'"/></span>
+                            <h2 style="font-size:clamp(1.45rem,2.8vw,1.95rem); margin-bottom:12px;"><t t-out="'Transparent Parent Dashboard &amp; Child Learning Map' if is_en else 'لوحة متابعة دقيقة لولي الأمر وتجربة ممتعة للطفل'"/></h2>
+                            <p style="color:var(--muted); margin:0 0 22px; line-height:1.82;"><t t-out="'Replace scattered WhatsApp messages with a calm, structured portal showing exact progress, homework, and session reports.' if is_en else 'بدلاً من ضياع الواجبات في رسائل واتساب، تجمع أكاديمية فيض خريطة الحفظ وتقارير الحلقات والأوسمة في بوابة واحدة هادئة وواضحة.'"/></p>
+                            <div class="fayd-grid2" style="gap:12px;">
+                                <div class="fayd-card-clean" style="padding:16px;"><h3 style="font-size:0.98rem;"><t t-out="'Interactive Winding Map' if is_en else 'خريطة محطات تفاعلية'"/></h3><p style="margin:0; font-size:0.86rem;"><t t-out="'Children clearly see mastered milestones and what unlocks next.' if is_en else 'يعرف الطفل تقدّمه والمحطة التالية بعد الإتقان.'"/></p></div>
+                                <div class="fayd-card-clean" style="padding:16px;"><h3 style="font-size:0.98rem;"><t t-out="'Timestamped Reports' if is_en else 'تقارير موثّقة ومؤرّخة'"/></h3><p style="margin:0; font-size:0.86rem;"><t t-out="'Structured evaluation, strengths, and homework after every class.' if is_en else 'تقييم لكل حلقة، نقاط القوة، والواجب القادم.'"/></p></div>
+                            </div>
+                        </div>
+                        <div class="fayd-mockup-card">
+                            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; padding-bottom:12px; border-bottom:1px solid var(--line);">
+                                <div>
+                                    <strong style="font-size:1.02rem;"><t t-out="'Student Progress Board' if is_en else 'لوحة متابعة الطالب'"/></strong>
+                                    <div style="font-size:0.84rem; color:var(--muted);"><t t-out="'Quran Memorization &amp; Tajweed Track' if is_en else 'مسار القرآن الكريم والتجويد'"/></div>
+                                </div>
+                                <span class="fayd-verified-tag"><t t-out="'Live Sync' if is_en else 'تحديث حي'"/></span>
+                            </div>
+                            <div class="fayd-mockup-bar"><div class="fayd-mockup-bar-top"><span><t t-out="'Surah Al-Fatihah &amp; Short Surahs' if is_en else 'سورة الفاتحة وقصار السور'"/></span><span>100%</span></div><div class="fayd-bar-track"><div class="fayd-bar-fill" style="width:100%;"/></div></div>
+                            <div class="fayd-mockup-bar"><div class="fayd-mockup-bar-top"><span><t t-out="'Juz Amma — Recitation &amp; Tajweed' if is_en else 'جزء عمّ — التلاوة والتجويد'"/></span><span>68%</span></div><div class="fayd-bar-track"><div class="fayd-bar-fill" style="width:68%;"/></div></div>
+                            <div class="fayd-mockup-bar"><div class="fayd-mockup-bar-top"><span><t t-out="'Foundations of Tajweed &amp; Madd' if is_en else 'مبادئ التجويد والمدود'"/></span><span>35%</span></div><div class="fayd-bar-track"><div class="fayd-bar-fill gold" style="width:35%;"/></div></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <div class="fayd-div fayd-div-bg" aria-hidden="true"><svg viewBox="0 0 1440 60" preserveAspectRatio="none"><path class="fayd-fill-alt" d="M0,48 Q720,-4 1440,48 L1440,60 L0,60 Z"/><path class="fayd-stroke-gold" d="M0,48 Q720,-4 1440,48"/></svg></div>
+
+            <!-- Certificate & Safety -->
+            <section class="fayd-sec fayd-sec-alt fayd-geo-light">
+                <div class="fayd-wrap">
+                    <div class="fayd-feature-split" style="margin-bottom:52px;">
+                        <div>
+                            <span class="fayd-sec-eyebrow"><t t-out="'Official Printable Certificates (PDF)' if is_en else 'شهادات إنجاز رسمية (PDF)'"/></span>
+                            <h2 style="font-size:clamp(1.45rem,2.8vw,1.95rem); margin-bottom:12px;"><t t-out="'Celebrate Every Milestone in Your Child\'s Journey' if is_en else 'احتفل بإنجاز طفلك في كل مرحلة'"/></h2>
+                            <p style="color:var(--muted); margin:0 0 20px; line-height:1.82;"><t t-out="'Upon completing key units or levels, Fayd Academy issues formatted certificates highlighting your child\'s track, mastery rate, and badges.' if is_en else 'مع إتمام كل مستوى أو محطة مفصلية، يُصدر النظام شهادة إنجاز عربية منسّقة تحمل اسم الطفل ومساره ونسبة إتقانه وأوسمته لتكون حافزاً دائماً له.'"/></p>
+                            <a class="fayd-cta-btn gold" href="/booking"><t t-out="'Book Free Trial Session' if is_en else 'احجز حصة تجريبية مجانية'"/></a>
+                        </div>
+                        <div class="fayd-cert-sample fayd-geo-dark">
+                            <div class="fayd-cert-frame">
+                                <div style="color:#e8ca82; font-size:0.86rem; font-weight:700;"><t t-out="site_name"/></div>
+                                <h3><t t-out="'Certificate of Achievement &amp; Excellence' if is_en else 'شهادة شكر وتقدير وإنجاز'"/></h3>
+                                <div style="font-size:0.88rem; opacity:0.88;"><t t-out="'Fayd Academy proudly awards this certificate to the distinguished student' if is_en else 'تتشرّف إدارة الأكاديمية بمنح هذه الشهادة للطالب المتميّز'"/></div>
+                                <div class="cert-name"><t t-out="'Anas Al-Shammari' if is_en else 'أنس الشمري'"/></div>
+                                <div style="font-size:0.86rem; opacity:0.88;"><t t-out="'In recognition of mastering milestones in the Quran &amp; Tajweed Track with dedication' if is_en else 'تقديراً لإتقانه محطات مسار القرآن الكريم والتجويد بالتزام وتميّز'"/></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="fayd-sec-head">
+                        <span class="fayd-sec-eyebrow"><t t-out="'Family Safeguarding &amp; Quality' if is_en else 'أمان الأسرة وجودة التعليم'"/></span>
+                        <h2><t t-out="'Governance That Protects Your Child &amp; Session Quality' if is_en else 'ضوابط تحفظ أمان طفلك وجودة الحلقات'"/></h2>
+                        <div class="fayd-ornament" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12,1 14.8,8.5 22.5,12 14.8,15.5 12,23 9.2,15.5 1.5,12 9.2,8.5"/></svg></div>
+                    </div>
+                    <div class="fayd-grid3">
+                        <div class="fayd-card-clean"><span class="fayd-ic-box gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span><h3><t t-out="'Vetted Certified Teachers' if is_en else 'معلمون ومعلمات موثّقون'"/></h3><p><t t-out="'Careful review of Quran Ijazah and child-friendly pedagogy before teaching.' if is_en else 'اختيار دقيق للمعلمين المجازين ومراجعة مؤهلاتهم وأسلوبهم التربوي مع الصغار قبل التدريس.'"/></p></div>
+                        <div class="fayd-card-clean"><span class="fayd-ic-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><h3><t t-out="'Parent-Supervised Space' if is_en else 'بيئة آمنة بإشراف ولي الأمر'"/></h3><p><t t-out="'Full parent visibility over schedules, reports, and all children from one account.' if is_en else 'اطلاع كامل لولي الأمر على الجدول والتقارير ومستوى الإنجاز مع خصوصية تامة للأسرة.'"/></p></div>
+                        <div class="fayd-card-clean"><span class="fayd-ic-box gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span><h3><t t-out="'Audited Session Quality' if is_en else 'جودة موثّقة وسجل تدقيق'"/></h3><p><t t-out="'Every class is documented with structured reports and administrative oversight.' if is_en else 'توثيق رسمي لكل حلقة وتقرير مع سجل مراجعة إدارية يضمن استمرارية التقدم.'"/></p></div>
+                    </div>
+                </div>
+            </section>
+            <div class="fayd-div fayd-div-alt" aria-hidden="true"><svg viewBox="0 0 1440 60" preserveAspectRatio="none"><polygon class="fayd-fill-bg" points="0,8 1440,50 1440,60 0,60"/><line class="fayd-stroke-gold" x1="0" y1="8" x2="1440" y2="50"/></svg></div>
+
+            <!-- FAQ -->
+            <section class="fayd-sec" id="faq">
+                <div class="fayd-wrap">
+                    <div class="fayd-sec-head">
+                        <span class="fayd-sec-eyebrow"><t t-out="'Clear Answers' if is_en else 'إجابات واضحة'"/></span>
+                        <h2><t t-out="'Frequently Asked Questions' if is_en else 'الأسئلة الشائعة'"/></h2>
+                        <div class="fayd-ornament" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12,1 14.8,8.5 22.5,12 14.8,15.5 12,23 9.2,15.5 1.5,12 9.2,8.5"/></svg></div>
+                    </div>
+                    <div class="fayd-faq-list">
+                        <div class="fayd-faq-item open">
+                            <button type="button" class="fayd-faq-q"><span><t t-out="'How does the free trial session work?' if is_en else 'كيف تبدأ الحصة التجريبية المجانية؟'"/></span><span class="fayd-faq-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg></span></button>
+                            <div class="fayd-faq-a"><t t-out="'Submit the short booking form and our coordinator will schedule a free assessment class to match the right teacher and learning level.' if is_en else 'تعبّئ نموذج الحجز في أقل من دقيقة، ويتواصل معك منسّق القبول لتحديد موعد حصة تقييم مجانية لطفلك مع المعلم المناسب لتحديد مستواه وخطته.'"/></div>
+                        </div>
+                        <div class="fayd-faq-item">
+                            <button type="button" class="fayd-faq-q"><span><t t-out="'Are classes 1-on-1 or group sessions?' if is_en else 'هل الحلقات فردية أم جماعية؟'"/></span><span class="fayd-faq-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg></span></button>
+                            <div class="fayd-faq-a"><t t-out="'All classes are private 1-on-1 sessions to guarantee full attention, accurate recitation correction, and personalized pacing.' if is_en else 'جميع الحلقات فردية (معلم واحد لطالب واحد) لضمان أعلى تركيز، وتصحيح دقيق للتلاوة والمخارج، ومراعاة سرعة استيعاب كل طفل.'"/></div>
+                        </div>
+                        <div class="fayd-faq-item">
+                            <button type="button" class="fayd-faq-q"><span><t t-out="'How do parents track progress for multiple children?' if is_en else 'كيف أتابع تقدم أكثر من ابن في الأكاديمية؟'"/></span><span class="fayd-faq-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg></span></button>
+                            <div class="fayd-faq-a"><t t-out="'Parents get one unified portal account with an instant switcher between all enrolled children\'s maps, reports, and badges.' if is_en else 'يحصل ولي الأمر على حساب واحد يشاهد من خلاله خريطة التعلّم وتقارير الحلقات والواجبات والأوسمة لجميع أبنائه مع التبديل بينهم بضغطة زر.'"/></div>
+                        </div>
+                        <div class="fayd-faq-item">
+                            <button type="button" class="fayd-faq-q"><span><t t-out="'Can my child sign in safely on their own?' if is_en else 'هل يمكن للطفل الدخول بمفرده لمتابعة خريطته؟'"/></span><span class="fayd-faq-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg></span></button>
+                            <div class="fayd-faq-a"><t t-out="'Yes, every student receives a dedicated Student Code (e.g., FAYD-XXXX-XXXX) to open their learning path and homework directly.' if is_en else 'نعم، لكل طالب كود دخول مخصص سهل (مثل FAYD-XXXX-XXXX) يفتح له بوابته التعليمية الآمنة لمتابعة خريطة المحطات وواجبه وأوسمته.'"/></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </t>
+    </template>
+
+    <!-- ==================== PB-02: TRACKS (/tracks) ==================== -->
+    <template id="page_tracks" name="Fayd Tracks Page">
+        <t t-call="fayd_academy.fayd_public_layout">
+            <section class="fayd-subpage-banner fayd-geo-dark">
+                <div class="fayd-wrap">
+                    <h1><t t-out="'Academic Tracks' if is_en else 'المسارات الأكاديمية'"/></h1>
+                    <p><t t-out="'Structured foundational curricula tailored for children with an interactive learning map for every track.' if is_en else 'برامج تأسيسية وتدريجية مصممة خصيصاً للأطفال مع خريطة تعلّم تفاعلية لكل مسار.'"/></p>
+                    <div class="fayd-ornament" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12,1 14.8,8.5 22.5,12 14.8,15.5 12,23 9.2,15.5 1.5,12 9.2,8.5"/></svg></div>
+                </div>
+            </section>
+            <div class="fayd-div fayd-div-sm fayd-div-hero" aria-hidden="true"><svg viewBox="0 0 1440 54" preserveAspectRatio="none"><path class="fayd-fill-bg" d="M0,12 Q720,62 1440,12 L1440,54 L0,54 Z"/><path class="fayd-stroke-gold" d="M0,12 Q720,62 1440,12"/></svg></div>
+            <section class="fayd-sec">
+                <div class="fayd-wrap">
+                    <div class="fayd-grid-auto">
+                        <t t-foreach="tracks" t-as="trk">
+                            <div class="fayd-card-clean">
+                                <span class="fayd-ic-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>
+                                <h3><t t-out="pick(trk, 'name', 'name_en', is_en)"/></h3>
+                                <p><t t-out="pick(trk, 'description', 'description_en', is_en, '')"/></p>
+                                <div class="fayd-card-foot">
+                                    <span style="font-size:0.84rem; color:var(--gold); font-weight:700;" t-if="trk.total_nodes">
+                                        <t t-if="is_en"><t t-out="trk.total_nodes"/> Learning Nodes</t>
+                                        <t t-else=""><t t-out="trk.total_nodes"/> محطات تعليمية</t>
+                                    </span>
+                                    <a class="fayd-pick-pkg" t-attf-href="/booking?track=#{trk.id}"><t t-out="'Enroll in Track' if is_en else 'سجّل في المسار'"/></a>
+                                </div>
+                            </div>
+                        </t>
+                    </div>
+                </div>
+            </section>
+        </t>
+    </template>
+
+    <!-- ==================== PB-03: TEACHERS (/teachers) ==================== -->
+    <template id="page_teachers" name="Fayd Teachers Page">
+        <t t-call="fayd_academy.fayd_public_layout">
+            <section class="fayd-subpage-banner fayd-geo-dark">
+                <div class="fayd-wrap">
+                    <h1><t t-out="'Our Certified Teachers' if is_en else 'نخبة المعلمين والمعلمات المعتمدين'"/></h1>
+                    <p><t t-out="'Carefully selected and vetted teachers dedicated to guiding children with patience and mastery.' if is_en else 'معلمون مختارون بعناية ومراجَعة مؤهلاتهم لتعليم الأطفال بصبر وإتقان.'"/></p>
+                    <div class="fayd-ornament" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12,1 14.8,8.5 22.5,12 14.8,15.5 12,23 9.2,15.5 1.5,12 9.2,8.5"/></svg></div>
+                </div>
+            </section>
+            <div class="fayd-div fayd-div-sm fayd-div-hero" aria-hidden="true"><svg viewBox="0 0 1440 54" preserveAspectRatio="none"><path class="fayd-fill-bg" d="M0,12 Q720,62 1440,12 L1440,54 L0,54 Z"/><path class="fayd-stroke-gold" d="M0,12 Q720,62 1440,12"/></svg></div>
+            <section class="fayd-sec">
+                <div class="fayd-wrap">
+                    <div class="fayd-grid-auto">
+                        <t t-foreach="teachers" t-as="tch">
+                            <t t-set="t_name" t-value="pick(tch, 'public_name', 'public_name_en', is_en) or tch.name"/>
+                            <div class="fayd-card-clean">
+                                <div class="fayd-tch-head">
+                                    <div class="fayd-tch-avatar"><t t-out="(t_name or 'T')[:1]"/></div>
+                                    <div>
+                                        <h3 style="margin:0 0 4px;"><t t-out="t_name"/></h3>
+                                        <span class="fayd-verified-tag">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+                                            <span><t t-out="'Academy-Certified Teacher' if is_en else 'معلم معتمد بالأكاديمية'"/></span>
+                                        </span>
+                                    </div>
+                                </div>
+                                <div style="font-size:0.86rem; color:var(--primary); font-weight:700; margin-bottom:8px;">
+                                    <t t-out="pick(tch, 'public_experience', 'public_experience_en', is_en) or pick(tch, 'specialization', 'specialization_en', is_en, '')"/>
+                                </div>
+                                <p><t t-out="pick(tch, 'public_bio', 'public_bio_en', is_en, 'Dedicated children\'s educator.' if is_en else 'معلم متخصص في تعليم وتأسيس الأطفال بأسلوب هادئ ومحبب.')"/></p>
+                                <div class="fayd-card-foot">
+                                    <span style="font-size:0.84rem; color:var(--muted);"><t t-out="'Private 1-on-1 Live Classes' if is_en else 'حلقات فردية مباشرة'"/></span>
+                                    <a class="fayd-pick-pkg" t-attf-href="/booking?teacher=#{tch.id}"><t t-out="'Book Trial Session' if is_en else 'احجز حلقة تجريبية'"/></a>
+                                </div>
+                            </div>
+                        </t>
+                    </div>
+                </div>
+            </section>
+        </t>
+    </template>
+
+    <!-- ==================== PB-04: PACKAGES (/packages) ==================== -->
+    <template id="page_packages" name="Fayd Packages Page">
+        <t t-call="fayd_academy.fayd_public_layout">
+            <section class="fayd-subpage-banner fayd-geo-dark">
+                <div class="fayd-wrap">
+                    <h1><t t-out="'Flexible Family Packages' if is_en else 'باقات مرنة تناسب أسرتكم'"/></h1>
+                    <p><t t-out="'Transparent monthly plans in SAR — starting with a free assessment session before subscribing.' if is_en else 'أسعار واضحة وشفافة بالريال السعودي شهرياً — مع حصة تجريبية مجانية قبل الاشتراك.'"/></p>
+                    <div class="fayd-ornament" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12,1 14.8,8.5 22.5,12 14.8,15.5 12,23 9.2,15.5 1.5,12 9.2,8.5"/></svg></div>
+                </div>
+            </section>
+            <div class="fayd-div fayd-div-sm fayd-div-hero" aria-hidden="true"><svg viewBox="0 0 1440 54" preserveAspectRatio="none"><path class="fayd-fill-bg" d="M0,12 Q720,62 1440,12 L1440,54 L0,54 Z"/><path class="fayd-stroke-gold" d="M0,12 Q720,62 1440,12"/></svg></div>
+            <section class="fayd-sec">
+                <div class="fayd-wrap">
+                    <div class="fayd-grid3">
+                        <t t-foreach="tiers" t-as="tr">
+                            <div t-attf-class="fayd-plan #{'featured' if tr['is_featured'] else ''}">
+                                <span t-if="tr['is_featured']" class="fayd-plan-badge"><t t-out="'Most Popular' if is_en else 'الأكثر اختياراً'"/></span>
+                                <h3><t t-if="is_en"><t t-out="tr['tier_label']"/> Plan</t><t t-else="">باقة <t t-out="tr['tier_label']"/></t></h3>
+                                <div class="fayd-plan-prices">
+                                    <t t-foreach="tr['items']" t-as="pkg">
+                                        <div class="fayd-price-row">
+                                            <span style="font-size:0.9rem;">
+                                                <t t-if="is_en"><t t-out="pkg.weekly_sessions"/> <t t-out="'session/wk' if pkg.weekly_sessions == 1 else 'sessions/wk'"/> · <t t-out="pkg.session_duration"/> min</t>
+                                                <t t-else=""><t t-if="pkg.weekly_sessions == 1">حلقة واحدة/أسبوع</t><t t-elif="pkg.weekly_sessions == 2">حلقتان/أسبوع</t><t t-else=""><t t-out="pkg.weekly_sessions"/> حلقات/أسبوع</t> · <t t-out="pkg.session_duration"/> دقيقة</t>
+                                            </span>
+                                            <div style="display:flex; align-items:center; gap:8px; flex-shrink:0;">
+                                                <b><t t-out="int(pkg.price)"/> <t t-out="'SAR' if is_en else 'ريال'"/></b>
+                                                <a class="fayd-pick-pkg" t-attf-href="/booking?pkg=#{pkg.id}"><t t-out="'Select' if is_en else 'اختيار'"/></a>
+                                            </div>
+                                        </div>
+                                    </t>
+                                    <div t-if="len(tr['items']) &lt; 3" style="margin-top:12px; padding:12px 14px; border-radius:8px; background:var(--bg); border:1px dashed var(--line-strong); font-size:0.84rem; color:var(--muted); line-height:1.7;">
+                                        <strong style="display:block; color:var(--primary); margin-bottom:4px;"><t t-out="'Included in this plan:' if is_en else 'مزايا مشمولة في هذه الباقة:'"/></strong>
+                                        <t t-out="'• 1-on-1 live interactive sessions with certified Arabic specialists' if is_en else '• حلقات فردية مباشرة مع معلمات ومعلمي تأسيس معتمدين'"/><br/>
+                                        <t t-out="'• Detailed progress report &amp; home exercises after every session' if is_en else '• تقرير متابعة مفصّل وتدريبات منزلية بعد كل حلقة'"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+                    </div>
+                </div>
+            </section>
+        </t>
+    </template>
+
+    <!-- ==================== PB-05: BOOKING (/booking) ==================== -->
+    <template id="page_booking" name="Fayd Booking Page">
+        <t t-call="fayd_academy.fayd_public_layout">
+            <section class="fayd-subpage-banner fayd-geo-dark">
+                <div class="fayd-wrap">
+                    <h1><t t-out="pick(cfg, 'cta_title', 'cta_title_en', is_en, 'احجزوا حلقة تجريبية مجانية')"/></h1>
+                    <p><t t-out="pick(cfg, 'cta_text', 'cta_text_en', is_en, '')"/></p>
+                    <div class="fayd-ornament" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12,1 14.8,8.5 22.5,12 14.8,15.5 12,23 9.2,15.5 1.5,12 9.2,8.5"/></svg></div>
+                </div>
+            </section>
+            <div class="fayd-div fayd-div-sm fayd-div-hero" aria-hidden="true"><svg viewBox="0 0 1440 54" preserveAspectRatio="none"><path class="fayd-fill-bg" d="M0,12 Q720,62 1440,12 L1440,54 L0,54 Z"/><path class="fayd-stroke-gold" d="M0,12 Q720,62 1440,12"/></svg></div>
+            <section class="fayd-sec">
+                <div class="fayd-wrap">
+                    <div class="fayd-booking-card">
+                        <form id="faydBookingForm">
+                            <input type="text" name="website_hp" class="fayd-hp-field" tabindex="-1" autocomplete="off"/>
+                            <div class="fayd-form-grid">
+                                <div class="fayd-form-group"><label><t t-out="'Parent / Guardian Name *' if is_en else 'اسم ولي الأمر *'"/></label><input name="guardian_name" type="text" required="required" t-att-placeholder="'Parent / guardian full name' if is_en else 'الاسم الكامل لولي الأمر'"/></div>
+                                <div class="fayd-form-group"><label><t t-out="'Phone / WhatsApp *' if is_en else 'رقم الهاتف / واتساب *'"/></label><input name="phone" type="tel" required="required" placeholder="+9665XXXXXXXX"/></div>
+                                <div class="fayd-form-group"><label><t t-out="'Child\'s Name' if is_en else 'اسم الطفل'"/></label><input name="child_name" type="text" t-att-placeholder="'Child\'s name' if is_en else 'اسم الطفل'"/></div>
+                                <div class="fayd-form-group"><label><t t-out="'Child\'s Age (Years)' if is_en else 'عمر الطفل (بالسنوات)'"/></label><input name="child_age" type="number" min="3" max="18" t-att-placeholder="'e.g., 8' if is_en else 'مثال: 8'"/></div>
+                                <div class="fayd-form-group"><label><t t-out="'Email Address (Optional)' if is_en else 'البريد الإلكتروني (اختياري)'"/></label><input name="email" type="email" placeholder="parent@example.com"/></div>
+                                <div class="fayd-form-group"><label><t t-out="'Request Type' if is_en else 'نوع الطلب'"/></label><select name="request_type"><option value="trial_booking"><t t-out="'Book a Free Trial Session' if is_en else 'حجز حلقة تجريبية مجانية'"/></option><option value="contact_inquiry"><t t-out="'General Inquiry / Contact' if is_en else 'استفسار عام / تواصل'"/></option></select></div>
+                                <div class="fayd-form-group"><label><t t-out="'Preferred Track' if is_en else 'المسار المطلوب'"/></label><select name="track_id"><option value=""><t t-out="'-- Choose Track --' if is_en else '-- اختر المسار --'"/></option><t t-foreach="tracks" t-as="t_o"><option t-att-value="t_o.id" t-att-selected="'selected' if sel_track == t_o.id else None"><t t-out="pick(t_o, 'name', 'name_en', is_en)"/></option></t></select></div>
+                                <div class="fayd-form-group"><label><t t-out="'Preferred Package' if is_en else 'الباقة المفضلة'"/></label><select name="package_id"><option value=""><t t-out="'-- Choose Package --' if is_en else '-- اختر الباقة --'"/></option><t t-foreach="packages" t-as="p_o"><option t-att-value="p_o.id" t-att-selected="'selected' if sel_pkg == p_o.id else None"><t t-out="pick(p_o, 'name', 'name_en', is_en)"/> (<t t-out="int(p_o.price)"/> <t t-out="'SAR' if is_en else 'ريال'"/>)</option></t></select></div>
+                                <div class="fayd-form-group"><label><t t-out="'Preferred Teacher (Optional)' if is_en else 'المعلم المفضل (اختياري)'"/></label><select name="teacher_id"><option value=""><t t-out="'-- Recommended by Academy --' if is_en else '-- حسب ترشيح الأكاديمية --'"/></option><t t-foreach="teachers" t-as="tc_o"><option t-att-value="tc_o.id" t-att-selected="'selected' if sel_teacher == tc_o.id else None"><t t-out="pick(tc_o, 'public_name', 'public_name_en', is_en) or tc_o.name"/></option></t></select></div>
+                                <div class="fayd-form-group"><label><t t-out="'Preferred Days &amp; Times' if is_en else 'الأيام والأوقات المفضلة'"/></label><input name="preferred_days" type="text" t-att-placeholder="'e.g., Sat &amp; Mon afternoon' if is_en else 'مثال: السبت والاثنين بعد العصر'"/></div>
+                                <div class="fayd-form-group full"><label><t t-out="'Additional Notes' if is_en else 'ملاحظات إضافية'"/></label><textarea name="notes" rows="3" t-att-placeholder="'Child\'s current level or notes...' if is_en else 'مستوى الطفل الحالي أو أي ملاحظات...'"/></div>
+                            </div>
+                            <div style="text-align:center; margin-top:20px;"><button type="submit" class="fayd-cta-btn gold"><t t-out="'Submit Trial Booking Request' if is_en else 'إرسال طلب الحجز التجريبي'"/></button></div>
+                            <div id="faydBookingMsg" class="fayd-form-msg" role="status"/>
+                        </form>
+                    </div>
+                </div>
+            </section>
+        </t>
+    </template>
+
+    <!-- ==================== PB-06: CONTACT (/contact) ==================== -->
+    <template id="page_contact" name="Fayd Contact Page">
+        <t t-call="fayd_academy.fayd_public_layout">
+            <section class="fayd-subpage-banner fayd-geo-dark">
+                <div class="fayd-wrap">
+                    <h1><t t-out="'Contact Fayd Academy' if is_en else 'تواصل مع أكاديمية فيض'"/></h1>
+                    <p><t t-out="'Our supervisory team is ready to answer all your questions about tracks, packages, and student enrollment.' if is_en else 'فريقنا الإشرافي جاهز للإجابة عن كافة استفساراتكم حول المسارات والباقات وتسجيل الأبناء.'"/></p>
+                    <div class="fayd-ornament" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12,1 14.8,8.5 22.5,12 14.8,15.5 12,23 9.2,15.5 1.5,12 9.2,8.5"/></svg></div>
+                </div>
+            </section>
+            <div class="fayd-div fayd-div-sm fayd-div-hero" aria-hidden="true"><svg viewBox="0 0 1440 54" preserveAspectRatio="none"><path class="fayd-fill-bg" d="M0,12 Q720,62 1440,12 L1440,54 L0,54 Z"/><path class="fayd-stroke-gold" d="M0,12 Q720,62 1440,12"/></svg></div>
+            <section class="fayd-sec">
+                <div class="fayd-wrap">
+                    <div class="fayd-grid3" style="margin-bottom:28px;">
+                        <div class="fayd-card-clean">
+                            <span class="fayd-ic-box"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.04 0C5.47 0 .12 5.35.12 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.29-1.65a11.9 11.9 0 0 0 5.75 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.45-8.42z"/></svg></span>
+                            <h3><t t-out="'Academy WhatsApp' if is_en else 'واتساب الأكاديمية'"/></h3>
+                            <p><t t-out="'Direct messaging with our admissions &amp; follow-up coordinator.' if is_en else 'تواصل فوري ومباشر مع منسق القبول والمتابعة.'"/></p>
+                            <div><a class="fayd-cta-btn sm" t-attf-href="https://wa.me/#{wa_num}" target="_blank" rel="noopener noreferrer"><t t-out="'Chat on WhatsApp' if is_en else 'محادثة واتساب'"/></a></div>
+                        </div>
+                        <div class="fayd-card-clean">
+                            <span class="fayd-ic-box gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+                            <h3><t t-out="'Phone Support' if is_en else 'الاتصال الهاتفي'"/></h3>
+                            <p><t t-out="'We welcome your phone calls and inquiries daily.' if is_en else 'نسعد باستقبال مكالماتكم واستفساراتكم يومياً.'"/></p>
+                            <div><a class="fayd-cta-btn ghost sm" t-attf-href="tel:#{phone_num}"><bdi dir="ltr"><t t-out="phone_num"/></bdi></a></div>
+                        </div>
+                        <div class="fayd-card-clean">
+                            <span class="fayd-ic-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
+                            <h3><t t-out="'Working Hours' if is_en else 'أوقات العمل والمتابعة'"/></h3>
+                            <p><t t-out="'Saturday to Thursday · 9:00 AM – 10:00 PM (Makkah Time).' if is_en else 'السبت إلى الخميس · من 9 صباحاً حتى 10 مساءً بتوقيت مكة المكرمة.'"/></p>
+                            <div><a class="fayd-pick-pkg" href="/booking"><t t-out="'Book Trial Session' if is_en else 'احجز حلقة تجريبية'"/></a></div>
+                        </div>
+                    </div>
+                    <div class="fayd-booking-card">
+                        <h3 style="margin-bottom:16px;"><t t-out="'Send Us Your Inquiry' if is_en else 'أرسل لنا استفسارك'"/></h3>
+                        <form id="faydContactForm">
+                            <input type="text" name="website_hp" class="fayd-hp-field" tabindex="-1" autocomplete="off"/>
+                            <input type="hidden" name="request_type" value="contact_inquiry"/>
+                            <div class="fayd-form-grid">
+                                <div class="fayd-form-group"><label><t t-out="'Full Name *' if is_en else 'الاسم الكامل *'"/></label><input name="guardian_name" type="text" required="required" t-att-placeholder="'Your full name' if is_en else 'الاسم الكامل'"/></div>
+                                <div class="fayd-form-group"><label><t t-out="'Phone / WhatsApp *' if is_en else 'رقم الهاتف / واتساب *'"/></label><input name="phone" type="tel" required="required" placeholder="+9665XXXXXXXX"/></div>
+                                <div class="fayd-form-group full"><label><t t-out="'Email Address (Optional)' if is_en else 'البريد الإلكتروني (اختياري)'"/></label><input name="email" type="email" placeholder="name@example.com"/></div>
+                                <div class="fayd-form-group full"><label><t t-out="'Your Message or Inquiry *' if is_en else 'رسالتك أو استفسارك *'"/></label><textarea name="notes" rows="4" required="required" t-att-placeholder="'Write your inquiry here...' if is_en else 'اكتب استفسارك هنا...'"/></div>
+                            </div>
+                            <div style="text-align:center; margin-top:20px;"><button type="submit" class="fayd-cta-btn gold"><t t-out="'Send Inquiry' if is_en else 'إرسال الاستفسار'"/></button></div>
+                            <div id="faydContactMsg" class="fayd-form-msg" role="status"/>
+                        </form>
+                    </div>
+                </div>
+            </section>
+        </t>
+    </template>
+
+    <!-- ==================== CLEAN CENTERED ROYAL LOGIN PAGE (/login — ALL ROLES) ==================== -->
+    <template id="page_login" name="Fayd Unified Login Page">
+        <t t-call="fayd_academy.fayd_public_layout">
+            <section class="fayd-auth-page fayd-login-page">
+                <div class="fayd-login-royal-card fayd-geo-dark">
+                    <div class="fayd-login-royal-head">
+                        <img src="/fayd_academy/static/img/fayd_logo.svg" alt="Fayd Academy"/>
+                        <div class="fayd-login-royal-brand"><t t-out="site_name"/></div>
+                        <h1><t t-out="'Sign In' if is_en else 'تسجيل الدخول'"/></h1>
+                    </div>
+
+                    <div t-if="error" class="fayd-login-err royal"><t t-out="error"/></div>
+
+                    <form method="post" action="/login">
+                        <input type="hidden" name="csrf_token" t-att-value="csrf_token"/>
+                        <input type="hidden" name="redirect" t-att-value="redirect_val"/>
+                        <div class="fayd-input-group royal">
+                            <label for="fayd_login_email"><t t-out="'Email Address' if is_en else 'البريد الإلكتروني'"/></label>
+                            <input id="fayd_login_email" name="login" type="text" dir="ltr" required="required" t-att-value="login_val" placeholder="name@example.com" autocomplete="username"/>
+                        </div>
+                        <div class="fayd-input-group royal">
+                            <label for="fayd_login_pass"><t t-out="'Password' if is_en else 'كلمة المرور'"/></label>
+                            <div class="fayd-pass-wrap">
+                                <input id="fayd_login_pass" name="password" type="password" required="required" t-att-placeholder="'Enter your password' if is_en else 'أدخل كلمة المرور'" autocomplete="current-password"/>
+                                <button type="button" class="fayd-pass-eye royal" data-toggle-pass="1" t-att-aria-label="'Show password' if is_en else 'إظهار كلمة المرور'">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                                </button>
+                            </div>
+                        </div>
+                        <button type="submit" class="fayd-cta-btn gold" style="width:100%; height:46px; font-size:0.98rem; margin-top:6px;">
+                            <t t-out="'Sign In' if is_en else 'دخول'"/>
+                        </button>
+                    </form>
+
+                    <div class="fayd-auth-foot-links royal">
+                        <a href="/contact"><t t-out="'Forgot password?' if is_en else 'نسيت كلمة المرور؟'"/></a>
+                        <div>
+                            <span><t t-out="'No account?' if is_en else 'ليس لديك حساب؟'"/> </span>
+                            <a href="/signup"><t t-out="'Create account' if is_en else 'أنشئ حساب'"/></a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </t>
+    </template>
+
+    <!-- ==================== ORGANIZED UNIFORM 2-COLUMN SIGN-UP PAGE (/signup) ==================== -->
+    <template id="page_signup" name="Fayd Sign-Up Page">
+        <t t-call="fayd_academy.fayd_public_layout">
+            <section class="fayd-auth-page fayd-signup-page">
+                <div class="fayd-signup-shell" id="faydSignupShell">
+                    <!-- Clean Header Bar -->
+                    <div class="fayd-signup-topbar">
+                        <div class="fayd-signup-brand">
+                            <img src="/fayd_academy/static/img/fayd_logo.svg" alt="Fayd Academy"/>
+                            <div>
+                                <h1><t t-out="'Create Your Account' if is_en else 'أنشئ حسابك الجديد'"/></h1>
+                                <p><t t-out="'Simple organized registration to activate your portal and match the right teacher.' if is_en else 'سجّل بياناتك بشكل منظّم لتفعيل بوابتك واختيار المعلم المناسب.'"/></p>
+                            </div>
+                        </div>
+
+                        <div class="fayd-seg-bar compact" role="group" t-att-aria-label="'Account Type' if is_en else 'نوع الحساب'">
+                            <button type="button" class="fayd-seg-btn active" data-acct-type="guardian"><t t-out="'Guardian (1+ Children)' if is_en else 'وليّ أمر لطفل أو أكثر'"/></button>
+                            <button type="button" class="fayd-seg-btn" data-acct-type="adult"><t t-out="'Student (18+)' if is_en else 'طالب (١٨+)'"/></button>
+                        </div>
+                    </div>
+
+                    <form method="post" action="/signup" class="fayd-signup-body">
+                        <input type="hidden" name="csrf_token" t-att-value="csrf_token"/>
+                        <input type="hidden" id="faydAcctTypeInput" name="account_type" t-att-value="form.get('account_type') or 'guardian'"/>
+
+                        <div t-if="error" class="fayd-login-err" style="margin-bottom:16px;"><t t-out="error"/></div>
+
+                        <!-- SECTION 01: Account & Guardian / Student Info (4 Balanced Rows × 2 Equal Columns) -->
+                        <div class="fayd-sec-box">
+                            <div class="fayd-sec-head">
+                                <div class="fayd-sec-head-title">
+                                    <span class="fayd-sec-num">01</span>
+                                    <h2 id="faydPersonSecTitle"><t t-out="'Account &amp; Guardian Details' if is_en else 'بيانات الحساب ووليّ الأمر'"/></h2>
+                                </div>
+                                <span class="fayd-sec-hint"><t t-out="'Used for sign-in, class invites &amp; reports' if is_en else 'يُستخدم البريد للدخول واستلام تقارير الحلقات'"/></span>
+                            </div>
+
+                            <div class="fayd-sg-uniform">
+                                <div class="fayd-input-group">
+                                    <label><t t-out="'Full Name' if is_en else 'الاسم الكامل'"/><span class="fayd-req">*</span></label>
+                                    <input name="full_name" type="text" required="required" t-att-value="form.get('full_name') or ''" t-att-placeholder="'Full name' if is_en else 'أدخل الاسم الكامل'"/>
+                                </div>
+                                <div class="fayd-input-group">
+                                    <label><t t-out="'Email Address' if is_en else 'البريد الإلكتروني'"/><span class="fayd-req">*</span></label>
+                                    <input name="email" type="email" dir="ltr" required="required" t-att-value="form.get('email') or ''" placeholder="name@gmail.com" autocomplete="email"/>
+                                </div>
+
+                                <div class="fayd-input-group">
+                                    <label><t t-out="'Password' if is_en else 'كلمة المرور'"/><span class="fayd-req">*</span></label>
+                                    <div class="fayd-pass-wrap">
+                                        <input name="password" type="password" required="required" minlength="8" t-att-placeholder="'At least 8 characters' if is_en else '٨ أحرف على الأقل'" autocomplete="new-password"/>
+                                        <button type="button" class="fayd-pass-eye" data-toggle-pass="1" t-att-aria-label="'Show password' if is_en else 'إظهار كلمة المرور'">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="fayd-input-group">
+                                    <label><t t-out="'Mobile / WhatsApp' if is_en else 'رقم الجوال / واتساب'"/><span class="fayd-req">*</span></label>
+                                    <div class="fayd-phone-row">
+                                        <select name="country_code" aria-label="Country code">
+                                            <option value="+20">🇪🇬 +20</option>
+                                            <option value="+966" selected="selected">🇸🇦 +966</option>
+                                            <option value="+971">🇦🇪 +971</option>
+                                            <option value="+965">🇰🇼 +965</option>
+                                            <option value="+974">🇶🇦 +974</option>
+                                            <option value="+973">🇧🇭 +973</option>
+                                            <option value="+968">🇴🇲 +968</option>
+                                            <option value="+962">🇯🇴 +962</option>
+                                            <option value="+961">🇱🇧 +961</option>
+                                            <option value="+963">🇸🇾 +963</option>
+                                            <option value="+964">🇮🇶 +964</option>
+                                            <option value="+970">🇵🇸 +970</option>
+                                            <option value="+967">🇾🇪 +967</option>
+                                            <option value="+218">🇱🇾 +218</option>
+                                            <option value="+216">🇹🇳 +216</option>
+                                            <option value="+213">🇩🇿 +213</option>
+                                            <option value="+212">🇲🇦 +212</option>
+                                            <option value="+249">🇸🇩 +249</option>
+                                            <option value="+252">🇸🇴 +252</option>
+                                            <option value="+253">🇩🇯 +253</option>
+                                            <option value="+269">🇰🇲 +269</option>
+                                            <option value="+222">🇲🇷 +222</option>
+                                            <option value="+44">🇬🇧 +44</option>
+                                            <option value="+1">🇺🇸 +1</option>
+                                        </select>
+                                        <input name="phone" type="tel" required="required" t-att-value="form.get('phone') or ''" placeholder="512345678"/>
+                                    </div>
+                                </div>
+
+                                <div class="fayd-input-group">
+                                    <label><t t-out="'Country &amp; Timezone' if is_en else 'الدولة والمنطقة الزمنية'"/><span class="fayd-req">*</span></label>
+                                    <select name="country_tz">
+                                        <option value="السعودية|Asia/Riyadh">السعودية · Asia/Riyadh</option>
+                                        <option value="مصر|Africa/Cairo">مصر · Africa/Cairo</option>
+                                        <option value="الإمارات|Asia/Dubai">الإمارات · Asia/Dubai</option>
+                                        <option value="الكويت|Asia/Kuwait">الكويت · Asia/Kuwait</option>
+                                        <option value="قطر|Asia/Qatar">قطر · Asia/Qatar</option>
+                                        <option value="البحرين|Asia/Bahrain">البحرين · Asia/Bahrain</option>
+                                        <option value="عُمان|Asia/Muscat">عُمان · Asia/Muscat</option>
+                                        <option value="الأردن|Asia/Amman">الأردن · Asia/Amman</option>
+                                        <option value="لبنان|Asia/Beirut">لبنان · Asia/Beirut</option>
+                                        <option value="العراق|Asia/Baghdad">العراق · Asia/Baghdad</option>
+                                        <option value="فلسطين|Asia/Hebron">فلسطين · Asia/Hebron</option>
+                                        <option value="المغرب|Africa/Casablanca">المغرب · Africa/Casablanca</option>
+                                        <option value="الجزائر|Africa/Algiers">الجزائر · Africa/Algiers</option>
+                                        <option value="تونس|Africa/Tunis">تونس · Africa/Tunis</option>
+                                        <option value="ليبيا|Africa/Tripoli">ليبيا · Africa/Tripoli</option>
+                                        <option value="السودان|Africa/Khartoum">السودان · Africa/Khartoum</option>
+                                        <option value="اليمن|Asia/Aden">اليمن · Asia/Aden</option>
+                                        <option value="المملكة المتحدة|Europe/London">المملكة المتحدة · Europe/London</option>
+                                        <option value="أخرى|Asia/Riyadh">أخرى · Asia/Riyadh</option>
+                                    </select>
+                                </div>
+                                <div class="fayd-input-group">
+                                    <label><t t-out="'Date of Birth' if is_en else 'تاريخ الميلاد'"/><span class="fayd-req">*</span></label>
+                                    <input name="g_dob" type="date" dir="ltr" required="required" t-att-value="form.get('g_dob') or ''"/>
+                                </div>
+
+                                <div class="fayd-input-group">
+                                    <label><t t-out="'Gender' if is_en else 'الجنس'"/><span class="fayd-req">*</span></label>
+                                    <div class="fayd-gender-row">
+                                        <label class="fayd-gender-opt"><input type="radio" name="g_gender" value="male" checked="checked"/> <t t-out="'Male' if is_en else 'ذكر'"/></label>
+                                        <label class="fayd-gender-opt"><input type="radio" name="g_gender" value="female"/> <t t-out="'Female' if is_en else 'أنثى'"/></label>
+                                    </div>
+                                </div>
+                                <div class="fayd-input-group" id="faydRelGroup">
+                                    <label><t t-out="'Relationship to Child' if is_en else 'صلة القرابة'"/><span class="fayd-req">*</span></label>
+                                    <select name="g_rel">
+                                        <option value="أب"><t t-out="'Father' if is_en else 'أب'"/></option>
+                                        <option value="أم"><t t-out="'Mother' if is_en else 'أم'"/></option>
+                                        <option value="وصيّ قانوني"><t t-out="'Legal Guardian' if is_en else 'وصيّ قانوني'"/></option>
+                                    </select>
+                                </div>
+                                <div class="fayd-input-group" id="faydLangGroup" style="display:none;">
+                                    <label><t t-out="'Interface Language' if is_en else 'لغة الواجهة'"/></label>
+                                    <select name="ui_lang">
+                                        <option value="ar" t-att-selected="'selected' if not is_en else None">العربية</option>
+                                        <option value="en" t-att-selected="'selected' if is_en else None">English</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- SECTION 02: First Child Profile (Guardian Mode — 2 Balanced Rows × 2 Equal Columns) -->
+                        <div class="fayd-sec-box" id="faydChildSection">
+                            <div class="fayd-sec-head">
+                                <div class="fayd-sec-head-title">
+                                    <span class="fayd-sec-num">02</span>
+                                    <h2><t t-out="'First Child Profile' if is_en else 'بيانات الطفل الأول'"/></h2>
+                                </div>
+                                <span class="fayd-sec-hint"><t t-out="'You can add more children later from your dashboard' if is_en else 'يمكنك إضافة أبناء آخرين لاحقاً من لوحتك'"/></span>
+                            </div>
+                            <div class="fayd-sg-uniform">
+                                <div class="fayd-input-group">
+                                    <label><t t-out="'Child\'s Full Name' if is_en else 'الاسم الكامل للطفل'"/><span class="fayd-req">*</span></label>
+                                    <input id="faydChildNameInput" name="child_name" type="text" required="required" t-att-value="form.get('child_name') or ''" t-att-placeholder="'Child full name' if is_en else 'أدخل اسم الطفل'"/>
+                                </div>
+                                <div class="fayd-input-group">
+                                    <label><t t-out="'Child\'s Birth Date' if is_en else 'تاريخ ميلاد الطفل'"/><span class="fayd-req">*</span></label>
+                                    <input id="faydChildDobInput" name="c_dob" type="date" dir="ltr" required="required" t-att-value="form.get('c_dob') or ''"/>
+                                </div>
+                                <div class="fayd-input-group">
+                                    <label><t t-out="'Child\'s Gender' if is_en else 'جنس الطفل'"/><span class="fayd-req">*</span></label>
+                                    <div class="fayd-gender-row">
+                                        <label class="fayd-gender-opt"><input type="radio" name="c_gender" value="male" checked="checked"/> <t t-out="'Male' if is_en else 'ذكر'"/></label>
+                                        <label class="fayd-gender-opt"><input type="radio" name="c_gender" value="female"/> <t t-out="'Female' if is_en else 'أنثى'"/></label>
+                                    </div>
+                                </div>
+                                <div class="fayd-input-group">
+                                    <label><t t-out="'Teacher Gender (Under 13)' if is_en else 'تفضيل جنس المعلم (دون ١٣ سنة)'"/></label>
+                                    <select name="teacher_pref">
+                                        <option value="any"><t t-out="'No preference' if is_en else 'بلا تفضيل'"/></option>
+                                        <option value="male"><t t-out="'Male Teacher' if is_en else 'معلم'"/></option>
+                                        <option value="female"><t t-out="'Female Teacher' if is_en else 'معلمة'"/></option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- SECTION 03 (02 in Adult mode): Track, Level, Goals & Notes (2 Balanced Rows × 2 Equal Columns) -->
+                        <div class="fayd-sec-box">
+                            <div class="fayd-sec-head">
+                                <div class="fayd-sec-head-title">
+                                    <span class="fayd-sec-num" id="faydLearnSecNum">03</span>
+                                    <h2><t t-out="'Track &amp; Learning Preferences' if is_en else 'المسار وأهداف التعلّم'"/></h2>
+                                </div>
+                                <span class="fayd-sec-hint"><t t-out="'Helps us assign the ideal teacher' if is_en else 'لاختيار المعلم والمنهج الأنسب'"/></span>
+                            </div>
+                            <div class="fayd-sg-uniform">
+                                <div class="fayd-input-group">
+                                    <label><t t-out="'Preferred Track' if is_en else 'المسار التعليمي'"/></label>
+                                    <select name="track_id">
+                                        <t t-foreach="tracks" t-as="trk">
+                                            <option t-att-value="trk.id"><t t-out="pick(trk, 'name', 'name_en', is_en)"/></option>
+                                        </t>
+                                    </select>
+                                </div>
+                                <div class="fayd-input-group">
+                                    <label><t t-out="'Current Level' if is_en else 'المستوى الحالي'"/><span class="fayd-req">*</span></label>
+                                    <select name="current_level">
+                                        <option value="مبتدئ"><t t-out="'Beginner (New to Arabic)' if is_en else 'مبتدئ (لا يقرأ العربية)'"/></option>
+                                        <option value="يقرأ مع أخطاء"><t t-out="'Reads with mistakes' if is_en else 'يقرأ مع أخطاء'"/></option>
+                                        <option value="قارئ جيد"><t t-out="'Good reader' if is_en else 'قارئ جيد'"/></option>
+                                        <option value="يحفظ"><t t-out="'Memorizing Quran' if is_en else 'يحفظ'"/></option>
+                                    </select>
+                                </div>
+                                <div class="fayd-input-group">
+                                    <label><t t-out="'Learning Goals' if is_en else 'أهداف التعلّم'"/><span class="fayd-req">*</span></label>
+                                    <div class="fayd-goal-chips compact">
+                                        <label class="fayd-goal-chip"><input type="checkbox" name="goals" value="القراءة" checked="checked"/> <t t-out="'Reading' if is_en else 'القراءة'"/></label>
+                                        <label class="fayd-goal-chip"><input type="checkbox" name="goals" value="التجويد" checked="checked"/> <t t-out="'Tajweed' if is_en else 'التجويد'"/></label>
+                                        <label class="fayd-goal-chip"><input type="checkbox" name="goals" value="الحفظ"/> <t t-out="'Memorization' if is_en else 'الحفظ'"/></label>
+                                        <label class="fayd-goal-chip"><input type="checkbox" name="goals" value="المراجعة"/> <t t-out="'Revision' if is_en else 'المراجعة'"/></label>
+                                    </div>
+                                </div>
+                                <div class="fayd-input-group">
+                                    <label><t t-out="'Notes for Teacher (Optional)' if is_en else 'ملاحظات للمعلم (اختياري)'"/></label>
+                                    <input name="notes" type="text" maxlength="300" t-att-value="form.get('notes') or ''" t-att-placeholder="'e.g., Focus on letter articulation' if is_en else 'مثال: التركيز على مخارج الحروف'"/>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Clean Footer Action Bar -->
+                        <div class="fayd-signup-footer">
+                            <label class="fayd-signup-terms">
+                                <input type="checkbox" required="required"/>
+                                <span><t t-out="'I agree to Fayd Academy Terms &amp; Privacy Policy and understand quality supervisors may attend sessions.' if is_en else 'أوافق على الشروط وسياسة الخصوصية، وأعلم أن فريق الجودة قد يحضر الحلقات.'"/></span>
+                            </label>
+                            <div class="fayd-signup-cta-wrap">
+                                <span class="fayd-signup-login-link">
+                                    <t t-out="'Already have an account?' if is_en else 'لديك حساب؟'"/>
+                                    <a href="/login"><t t-out="'Sign in' if is_en else 'سجّل الدخول'"/></a>
+                                </span>
+                                <button type="submit" class="fayd-cta-btn gold fayd-signup-submit">
+                                    <t t-out="'Create Account' if is_en else 'أنشئ الحساب'"/>
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </section>
+        </t>
+    </template>
+</odoo>

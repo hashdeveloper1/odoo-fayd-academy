@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_student_certificate" model="ir.actions.report">
+        <field name="name">شهادة إنجاز الطالب — Student Certificate</field>
+        <field name="model">fayd.student</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">fayd_academy.report_student_certificate_doc</field>
+        <field name="binding_model_id" ref="model_fayd_student"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_student_certificate_doc">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.basic_layout">
+                    <div class="page" style="direction:rtl; text-align:center; padding:40px; border:6px double #b68834; background:#fcf9f2; font-family:sans-serif;">
+                        <div style="color:#b68834; font-size:18px; font-weight:bold; margin-bottom:10px;">أكاديمية فيض — Fayd Academy</div>
+                        <h1 style="color:#0f3547; font-size:32px; margin:14px 0;">شهادة شكر وتقدير وإنجاز</h1>
+                        <p style="font-size:16px; color:#475569;">تتشرّف إدارة أكاديمية فيض بمنح هذه الشهادة للطالب المتميّز</p>
+                        <h2 style="color:#b68834; font-size:28px; margin:18px 0;"><t t-out="o.name"/></h2>
+                        <p style="font-size:15px; color:#334155;">
+                            كود الطالب: <bdi dir="ltr"><strong><t t-out="o.student_code"/></strong></bdi> ·
+                            نسبة الإنجاز: <strong><t t-out="o.overall_progress"/>%</strong> ·
+                            المحطات المكتملة: <strong><t t-out="o.completed_nodes_count"/> / <t t-out="o.total_nodes_count"/></strong> ·
+                            نقاط التميز: <strong><t t-out="o.points_total"/></strong>
+                        </p>
+                        <div style="margin-top:34px; color:#0f3547; font-weight:bold;">«خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ»</div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

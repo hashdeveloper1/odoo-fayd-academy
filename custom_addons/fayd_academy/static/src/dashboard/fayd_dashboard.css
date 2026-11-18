@@ -1,0 +1,170 @@
+/* ==========================================================================
+   Fayd Academy — Executive OWL 3 Admin Dashboard (Smooth Full Scrollable Viewport)
+   ========================================================================== */
+.fayd-dash-scroll-container {
+  height: 100%;
+  width: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: #fcf9f2;
+  -webkit-overflow-scrolling: touch;
+}
+
+.fayd-dash-root {
+  padding: 22px 28px 46px;
+  direction: rtl;
+  font-family: 'Tajawal', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: #132232;
+  max-width: 1460px;
+  margin: 0 auto;
+}
+
+/* Executive Hero Header */
+.fayd-dash-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 20px 24px;
+  border-radius: 12px;
+  background:
+    radial-gradient(circle at 18% 20%, rgba(232, 202, 130, 0.16) 0%, transparent 52%),
+    linear-gradient(135deg, #0b2535 0%, #103548 56%, #154a56 100%);
+  color: #ffffff;
+  margin-bottom: 20px;
+  border: 1px solid rgba(228, 192, 114, 0.42);
+  box-shadow: 0 14px 30px -18px rgba(11, 37, 53, 0.55);
+}
+.fayd-dash-head-brand { display: flex; align-items: center; gap: 14px; }
+.fayd-dash-head-brand img { width: 48px; height: 48px; border-radius: 10px; box-shadow: 0 8px 18px -6px rgba(0, 0, 0, 0.45); flex-shrink: 0; }
+.fayd-dash-head h1 { margin: 0 0 3px; color: #f6e4b8; font-family: 'El Messiri', sans-serif; font-size: 1.48rem; font-weight: 700; }
+.fayd-dash-head p { margin: 0; color: rgba(240, 246, 250, 0.86); font-size: 0.88rem; }
+
+.fayd-dash-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.fayd-dash-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 8px;
+  font-family: 'Tajawal', sans-serif;
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+  text-decoration: none !important;
+  transition: transform 0.14s ease, background 0.14s ease;
+}
+.fayd-dash-btn:hover { transform: translateY(-1px); }
+.fayd-dash-btn.gold { background: linear-gradient(135deg, #b68834, #ca9f4d); color: #ffffff !important; border: none; }
+.fayd-dash-btn.ghost { background: rgba(255, 255, 255, 0.1); color: #f6e4b8 !important; border: 1px solid rgba(228, 192, 114, 0.35); }
+.fayd-dash-btn.ghost:hover { background: rgba(228, 192, 114, 0.22); color: #ffffff !important; }
+
+/* 6 KPI Cards */
+.fayd-dash-kpis {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 20px;
+}
+@media (max-width: 1120px) { .fayd-dash-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .fayd-dash-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+.fayd-dash-kpi {
+  background: #ffffff;
+  border: 1px solid #e6ddc8;
+  border-top: 3px solid #0f3547;
+  border-radius: 10px;
+  padding: 15px 16px;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+  box-shadow: 0 6px 18px -12px rgba(15, 53, 71, 0.2);
+}
+.fayd-dash-kpi.accent { border-top-color: #b68834; background: linear-gradient(180deg, #fffdf7 0%, #ffffff 100%); }
+.fayd-dash-kpi:hover { transform: translateY(-3px); box-shadow: 0 14px 26px -14px rgba(15, 53, 71, 0.32); border-color: #b68834; }
+.fayd-dash-kpi-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+.fayd-dash-kpi-ic { font-size: 1.15rem; }
+.fayd-dash-kpi-tag { font-size: 0.72rem; font-weight: 700; color: #566575; background: #f3ecdc; padding: 2px 7px; border-radius: 5px; }
+.fayd-dash-kpi-v { font-family: 'El Messiri', sans-serif; font-size: 1.85rem; font-weight: 700; color: #0f3547; line-height: 1.15; }
+.fayd-dash-kpi-l { font-size: 0.84rem; color: #566575; font-weight: 700; margin-top: 3px; }
+
+/* Panels & Tables */
+.fayd-dash-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 18px; }
+@media (max-width: 980px) { .fayd-dash-grid { grid-template-columns: 1fr; } }
+
+.fayd-dash-panel {
+  background: #ffffff;
+  border: 1px solid #e6ddc8;
+  border-radius: 10px;
+  padding: 18px 20px;
+  color: #132232;
+  box-shadow: 0 6px 18px -14px rgba(15, 53, 71, 0.18);
+}
+.fayd-dash-panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #f0e8d6;
+}
+.fayd-dash-panel-head h3 { margin: 0; font-family: 'El Messiri', sans-serif; font-size: 1.06rem; color: #0f3547; font-weight: 700; }
+.fayd-dash-link {
+  border: none;
+  background: transparent;
+  color: #b68834;
+  font-weight: 700;
+  font-size: 0.83rem;
+  cursor: pointer;
+  padding: 3px 6px;
+  border-radius: 5px;
+}
+.fayd-dash-link:hover { background: rgba(182, 136, 52, 0.12); color: #0f3547; }
+
+.fayd-dash-table-wrap { overflow-x: auto; }
+.fayd-dash-panel table { width: 100%; border-collapse: collapse; font-size: 0.87rem; background: transparent !important; color: #132232 !important; }
+.fayd-dash-panel th, .fayd-dash-panel td { padding: 9px 8px; border-bottom: 1px solid #f0e8d6; text-align: right; color: #132232 !important; background: transparent !important; }
+.fayd-dash-panel th { color: #566575 !important; font-weight: 700; font-size: 0.8rem; background: #faf5e9 !important; }
+.fayd-click-row { cursor: pointer; transition: background 0.12s ease; }
+.fayd-click-row:hover td { background: rgba(182, 136, 52, 0.08) !important; }
+.fayd-empty-cell { text-align: center !important; color: #7a8a9a !important; padding: 18px !important; }
+
+/* Status Pills */
+.fayd-pill {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 6px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.fayd-pill.ok { background: rgba(26, 107, 98, 0.13); color: #1a6b62; }
+.fayd-pill.primary { background: rgba(15, 53, 71, 0.1); color: #0f3547; }
+.fayd-pill.gold { background: rgba(182, 136, 52, 0.16); color: #8c641d; }
+.fayd-pill.info { background: rgba(23, 82, 107, 0.12); color: #17526b; }
+.fayd-pill.danger { background: rgba(217, 83, 79, 0.14); color: #b93834; }
+.fayd-pill.muted { background: #f1ece0; color: #566575; }
+
+/* Progress Bars */
+.fayd-mini-prog { display: flex; align-items: center; gap: 8px; min-width: 110px; }
+.fayd-mini-bar { flex: 1; height: 7px; background: #ede6d5; border-radius: 4px; overflow: hidden; }
+.fayd-mini-bar.lg { height: 9px; margin-top: 8px; }
+.fayd-mini-bar span { display: block; height: 100%; background: linear-gradient(90deg, #0f3547, #1a6b62); border-radius: 4px; }
+
+/* Track Distribution Cards */
+.fayd-track-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 900px) { .fayd-track-cards { grid-template-columns: 1fr; } }
+.fayd-track-stat {
+  background: #fcf9f2;
+  border: 1px solid #e6ddc8;
+  border-radius: 9px;
+  padding: 14px 16px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+.fayd-track-stat:hover { border-color: #b68834; transform: translateY(-2px); }
+.fayd-track-stat-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+.fayd-track-stat-top strong { font-size: 0.96rem; color: #0f3547; }
+.fayd-track-stat-meta { display: flex; justify-content: space-between; font-size: 0.8rem; color: #566575; }

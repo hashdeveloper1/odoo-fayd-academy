@@ -1,0 +1,54 @@
+id,name,model_id,group_id/id,operation,domain
+access_fayd_settings_admin,fayd.settings.admin,fayd.settings,fayd_academy.group_admin,crud,
+access_fayd_settings_everyone,fayd.settings.everyone,fayd.settings,base.group_everyone,r,
+access_fayd_guardian_admin,fayd.guardian.admin,fayd.guardian,fayd_academy.group_admin,crud,
+access_fayd_guardian_teacher,fayd.guardian.teacher,fayd.guardian,fayd_academy.group_teacher,r,"[('student_ids.enrollment_ids.teacher_id.user_id', '=', user.id)]"
+access_fayd_guardian_portal,fayd.guardian.portal,fayd.guardian,base.group_portal,r,"['|', ('user_id', '=', user.id), ('student_ids.user_id', '=', user.id)]"
+access_fayd_teacher_admin,fayd.teacher.admin,fayd.teacher,fayd_academy.group_admin,crud,
+access_fayd_teacher_self,fayd.teacher.self,fayd.teacher,fayd_academy.group_teacher,r,"[('user_id', '=', user.id)]"
+access_fayd_teacher_portal,fayd.teacher.portal,fayd.teacher,base.group_portal,r,"[('state', '=', 'active')]"
+access_fayd_teacher_public,fayd.teacher.public,fayd.teacher,base.group_public,r,"[('publish_on_website', '=', True), ('state', '=', 'active')]"
+access_fayd_student_admin,fayd.student.admin,fayd.student,fayd_academy.group_admin,crud,
+access_fayd_student_teacher,fayd.student.teacher,fayd.student,fayd_academy.group_teacher,r,"[('enrollment_ids.teacher_id.user_id', '=', user.id)]"
+access_fayd_student_portal,fayd.student.portal,fayd.student,base.group_portal,r,"['|', ('user_id', '=', user.id), ('guardian_id.user_id', '=', user.id)]"
+access_fayd_track_admin,fayd.track.admin,fayd.track,fayd_academy.group_admin,crud,
+access_fayd_track_teacher,fayd.track.teacher,fayd.track,fayd_academy.group_teacher,r,
+access_fayd_track_portal,fayd.track.portal,fayd.track,base.group_portal,r,"[('active', '=', True)]"
+access_fayd_track_public,fayd.track.public,fayd.track,base.group_public,r,"[('publish_on_website', '=', True), ('active', '=', True)]"
+access_fayd_level_admin,fayd.level.admin,fayd.level,fayd_academy.group_admin,crud,
+access_fayd_level_teacher,fayd.level.teacher,fayd.level,fayd_academy.group_teacher,r,
+access_fayd_level_portal,fayd.level.portal,fayd.level,base.group_portal,r,"[('active', '=', True)]"
+access_fayd_unit_admin,fayd.unit.admin,fayd.unit,fayd_academy.group_admin,crud,
+access_fayd_unit_teacher,fayd.unit.teacher,fayd.unit,fayd_academy.group_teacher,r,
+access_fayd_unit_portal,fayd.unit.portal,fayd.unit,base.group_portal,r,"[('active', '=', True)]"
+access_fayd_node_admin,fayd.node.admin,fayd.node,fayd_academy.group_admin,crud,
+access_fayd_node_teacher,fayd.node.teacher,fayd.node,fayd_academy.group_teacher,r,
+access_fayd_node_portal,fayd.node.portal,fayd.node,base.group_portal,r,"[('active', '=', True)]"
+access_fayd_package_admin,fayd.package.admin,fayd.package,fayd_academy.group_admin,crud,
+access_fayd_package_teacher,fayd.package.teacher,fayd.package,fayd_academy.group_teacher,r,
+access_fayd_package_portal,fayd.package.portal,fayd.package,base.group_portal,r,"[('active', '=', True)]"
+access_fayd_package_public,fayd.package.public,fayd.package,base.group_public,r,"[('publish_on_website', '=', True), ('active', '=', True)]"
+access_fayd_enrollment_admin,fayd.enrollment.admin,fayd.enrollment,fayd_academy.group_admin,crud,
+access_fayd_enrollment_teacher,fayd.enrollment.teacher,fayd.enrollment,fayd_academy.group_teacher,r,"[('teacher_id.user_id', '=', user.id)]"
+access_fayd_enrollment_portal,fayd.enrollment.portal,fayd.enrollment,base.group_portal,r,"['|', ('student_id.user_id', '=', user.id), ('student_id.guardian_id.user_id', '=', user.id)]"
+access_fayd_assignment_admin,fayd.assignment.admin,fayd.teacher.assignment,fayd_academy.group_admin,crud,
+access_fayd_assignment_teacher,fayd.assignment.teacher,fayd.teacher.assignment,fayd_academy.group_teacher,r,"[('teacher_id.user_id', '=', user.id)]"
+access_fayd_session_admin,fayd.session.admin,fayd.session,fayd_academy.group_admin,crud,
+access_fayd_session_teacher,fayd.session.teacher,fayd.session,fayd_academy.group_teacher,cru,"[('teacher_id.user_id', '=', user.id)]"
+access_fayd_session_portal,fayd.session.portal,fayd.session,base.group_portal,r,"['|', ('student_id.user_id', '=', user.id), ('student_id.guardian_id.user_id', '=', user.id)]"
+access_fayd_report_admin,fayd.report.admin,fayd.session.report,fayd_academy.group_admin,crud,
+access_fayd_report_teacher,fayd.report.teacher,fayd.session.report,fayd_academy.group_teacher,cru,"[('teacher_id.user_id', '=', user.id)]"
+access_fayd_report_portal,fayd.report.portal,fayd.session.report,base.group_portal,r,"['|', ('student_id.user_id', '=', user.id), ('student_id.guardian_id.user_id', '=', user.id)]"
+access_fayd_audit_admin,fayd.audit.admin,fayd.report.audit,fayd_academy.group_admin,r,
+access_fayd_audit_teacher,fayd.audit.teacher,fayd.report.audit,fayd_academy.group_teacher,r,"[('report_id.teacher_id.user_id', '=', user.id)]"
+access_fayd_progress_admin,fayd.progress.admin,fayd.progress,fayd_academy.group_admin,crud,
+access_fayd_progress_teacher,fayd.progress.teacher,fayd.progress,fayd_academy.group_teacher,ru,"[('enrollment_id.teacher_id.user_id', '=', user.id)]"
+access_fayd_progress_portal,fayd.progress.portal,fayd.progress,base.group_portal,r,"['|', ('student_id.user_id', '=', user.id), ('student_id.guardian_id.user_id', '=', user.id)]"
+access_fayd_proghist_admin,fayd.proghist.admin,fayd.progress.history,fayd_academy.group_admin,r,
+access_fayd_proghist_teacher,fayd.proghist.teacher,fayd.progress.history,fayd_academy.group_teacher,r,"[('progress_id.enrollment_id.teacher_id.user_id', '=', user.id)]"
+access_fayd_ach_admin,fayd.ach.admin,fayd.achievement,fayd_academy.group_admin,crud,
+access_fayd_ach_everyone,fayd.ach.everyone,fayd.achievement,base.group_everyone,r,
+access_fayd_stuach_admin,fayd.stuach.admin,fayd.student.achievement,fayd_academy.group_admin,crud,
+access_fayd_stuach_teacher,fayd.stuach.teacher,fayd.student.achievement,fayd_academy.group_teacher,cr,"[('student_id.enrollment_ids.teacher_id.user_id', '=', user.id)]"
+access_fayd_stuach_portal,fayd.stuach.portal,fayd.student.achievement,base.group_portal,r,"['|', ('student_id.user_id', '=', user.id), ('student_id.guardian_id.user_id', '=', user.id)]"
+access_fayd_booking_admin,fayd.booking.admin,fayd.booking,fayd_academy.group_admin,crud,

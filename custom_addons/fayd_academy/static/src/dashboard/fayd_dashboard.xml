@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates xml:space="preserve">
+    <t t-name="fayd_academy.FaydAcademyDashboard">
+        <div class="fayd-dash-scroll-container">
+            <div class="fayd-dash-root">
+                <!-- Royal Executive Hero Banner -->
+                <div class="fayd-dash-head">
+                    <div class="fayd-dash-head-brand">
+                        <img src="/fayd_academy/static/img/fayd_logo.svg" alt="Fayd Academy"/>
+                        <div>
+                            <h1 t-out="this.state.academyName"/>
+                            <p>لوحة القيادة التنفيذية — متابعة شاملة للطلاب والمعلمين والاشتراكات والحلقات والحجوزات</p>
+                        </div>
+                    </div>
+                    <div class="fayd-dash-actions">
+                        <button type="button" class="fayd-dash-btn gold" t-on-click="() => this.createRecord('fayd.booking', 'حجز تجريبي جديد')">+ حجز جديد</button>
+                        <button type="button" class="fayd-dash-btn ghost" t-on-click="() => this.createRecord('fayd.student', 'طالب جديد')">+ طالب جديد</button>
+                        <button type="button" class="fayd-dash-btn ghost" t-on-click="() => this.createRecord('fayd.session', 'حلقة جديدة')">+ حلقة جديدة</button>
+                        <a href="/" target="_blank" class="fayd-dash-btn ghost">الموقع العام</a>
+                        <button type="button" class="fayd-dash-btn ghost" t-on-click="() => this.refreshData()">تحديث</button>
+                    </div>
+                </div>
+
+                <!-- 6 Clickable KPI Stat Cards -->
+                <div class="fayd-dash-kpis">
+                    <div class="fayd-dash-kpi" t-on-click="() => this.openModel('fayd.student', 'الطلاب النشطون')">
+                        <div class="fayd-dash-kpi-top">
+                            <span class="fayd-dash-kpi-ic">🎓</span>
+                            <span class="fayd-dash-kpi-tag">الطلاب</span>
+                        </div>
+                        <div class="fayd-dash-kpi-v" t-out="this.state.students"/>
+                        <div class="fayd-dash-kpi-l">الطلاب النشطون</div>
+                    </div>
+                    <div class="fayd-dash-kpi" t-on-click="() => this.openModel('fayd.teacher', 'المعلمون')">
+                        <div class="fayd-dash-kpi-top">
+                            <span class="fayd-dash-kpi-ic">📖</span>
+                            <span class="fayd-dash-kpi-tag">الكادر</span>
+                        </div>
+                        <div class="fayd-dash-kpi-v" t-out="this.state.teachers"/>
+                        <div class="fayd-dash-kpi-l">المعلمون النشطون</div>
+                    </div>
+                    <div class="fayd-dash-kpi" t-on-click="() => this.openModel('fayd.enrollment', 'الاشتراكات النشطة')">
+                        <div class="fayd-dash-kpi-top">
+                            <span class="fayd-dash-kpi-ic">📋</span>
+                            <span class="fayd-dash-kpi-tag">المسارات</span>
+                        </div>
+                        <div class="fayd-dash-kpi-v" t-out="this.state.enrollments"/>
+                        <div class="fayd-dash-kpi-l">الاشتراكات النشطة</div>
+                    </div>
+                    <div class="fayd-dash-kpi" t-on-click="() => this.openModel('fayd.session', 'الحلقات', [[false, 'list'], [false, 'calendar'], [false, 'form']])">
+                        <div class="fayd-dash-kpi-top">
+                            <span class="fayd-dash-kpi-ic">📅</span>
+                            <span class="fayd-dash-kpi-tag">الجدول</span>
+                        </div>
+                        <div class="fayd-dash-kpi-v" t-out="this.state.sessions"/>
+                        <div class="fayd-dash-kpi-l">إجمالي الحلقات</div>
+                    </div>
+                    <div class="fayd-dash-kpi" t-on-click="() => this.openModel('fayd.session.report', 'التقارير الموثّقة')">
+                        <div class="fayd-dash-kpi-top">
+                            <span class="fayd-dash-kpi-ic">✅</span>
+                            <span class="fayd-dash-kpi-tag">التقييم</span>
+                        </div>
+                        <div class="fayd-dash-kpi-v" t-out="this.state.reports"/>
+                        <div class="fayd-dash-kpi-l">التقارير الموثّقة</div>
+                    </div>
+                    <div class="fayd-dash-kpi accent" t-on-click="() => this.openModel('fayd.booking', 'طلبات الحجز التجريبي', [[false, 'kanban'], [false, 'list'], [false, 'form']])">
+                        <div class="fayd-dash-kpi-top">
+                            <span class="fayd-dash-kpi-ic">✨</span>
+                            <span class="fayd-dash-kpi-tag" t-out="'إجمالي ' + this.state.totalBookings"/>
+                        </div>
+                        <div class="fayd-dash-kpi-v" t-out="this.state.newBookings"/>
+                        <div class="fayd-dash-kpi-l">طلبات حجز جديدة</div>
+                    </div>
+                </div>
+
+                <!-- Row 1: Bookings + Sessions -->
+                <div class="fayd-dash-grid">
+                    <div class="fayd-dash-panel">
+                        <div class="fayd-dash-panel-head">
+                            <h3>أحدث طلبات الحجز التجريبي</h3>
+                            <button type="button" class="fayd-dash-link" t-on-click="() => this.openModel('fayd.booking', 'طلبات الحجز', [[false, 'kanban'], [false, 'list'], [false, 'form']])">عرض الكل ←</button>
+                        </div>
+                        <div class="fayd-dash-table-wrap">
+                            <table>
+                                <thead><tr><th>المرجع</th><th>ولي الأمر</th><th>الطفل</th><th>المسار</th><th>الحالة</th></tr></thead>
+                                <tbody>
+                                    <tr t-foreach="this.state.recentBookings" t-as="bk" t-key="bk.id" class="fayd-click-row" t-on-click="() => this.openRecord('fayd.booking', bk.id)">
+                                        <td><bdi dir="ltr" t-out="bk.name"/></td>
+                                        <td><strong t-out="bk.guardian_name"/></td>
+                                        <td t-out="bk.child_name or '—'"/>
+                                        <td t-out="bk.trackName"/>
+                                        <td><span t-attf-class="fayd-pill #{bk.stateInfo.cls}" t-out="bk.stateInfo.label"/></td>
+                                    </tr>
+                                    <tr t-if="!this.state.recentBookings.length">
+                                        <td colspan="5" class="fayd-empty-cell">لا توجد طلبات حجز حتى الآن</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="fayd-dash-panel">
+                        <div class="fayd-dash-panel-head">
+                            <h3>أحدث الحلقات والجدول</h3>
+                            <button type="button" class="fayd-dash-link" t-on-click="() => this.openModel('fayd.session', 'الحلقات', [[false, 'list'], [false, 'calendar'], [false, 'form']])">جدول الحلقات ←</button>
+                        </div>
+                        <div class="fayd-dash-table-wrap">
+                            <table>
+                                <thead><tr><th>الحلقة</th><th>الطالب</th><th>المعلم</th><th>الموعد</th><th>الحالة</th></tr></thead>
+                                <tbody>
+                                    <tr t-foreach="this.state.upcomingSessions" t-as="ss" t-key="ss.id" class="fayd-click-row" t-on-click="() => this.openRecord('fayd.session', ss.id)">
+                                        <td><bdi dir="ltr" t-out="ss.name"/></td>
+                                        <td><strong t-out="ss.studentName"/></td>
+                                        <td t-out="ss.teacherName"/>
+                                        <td><bdi dir="ltr" t-out="ss.dateLabel"/></td>
+                                        <td><span t-attf-class="fayd-pill #{ss.stateInfo.cls}" t-out="ss.stateInfo.label"/></td>
+                                    </tr>
+                                    <tr t-if="!this.state.upcomingSessions.length">
+                                        <td colspan="5" class="fayd-empty-cell">لا توجد حلقات مسجّلة حتى الآن</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Row 2: Students Progress + Recent Reports -->
+                <div class="fayd-dash-grid">
+                    <div class="fayd-dash-panel">
+                        <div class="fayd-dash-panel-head">
+                            <h3>الطلاب وتقدّمهم الأكاديمي</h3>
+                            <button type="button" class="fayd-dash-link" t-on-click="() => this.openModel('fayd.student', 'الطلاب')">عرض الكل ←</button>
+                        </div>
+                        <div class="fayd-dash-table-wrap">
+                            <table>
+                                <thead><tr><th>الطالب</th><th>الكود</th><th>نسبة الإنجاز</th><th>النقاط</th></tr></thead>
+                                <tbody>
+                                    <tr t-foreach="this.state.recentStudents" t-as="st" t-key="st.id" class="fayd-click-row" t-on-click="() => this.openRecord('fayd.student', st.id)">
+                                        <td><strong t-out="st.name"/></td>
+                                        <td><bdi dir="ltr" t-out="st.student_code"/></td>
+                                        <td>
+                                            <div class="fayd-mini-prog">
+                                                <div class="fayd-mini-bar"><span t-attf-style="width:#{st.overall_progress}%;"/></div>
+                                                <span><t t-out="st.overall_progress"/>%</span>
+                                            </div>
+                                        </td>
+                                        <td><span class="fayd-pill gold"><t t-out="st.points_total"/> نقطة</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="fayd-dash-panel">
+                        <div class="fayd-dash-panel-head">
+                            <h3>أحدث تقارير الحلقات الموثّقة</h3>
+                            <button type="button" class="fayd-dash-link" t-on-click="() => this.openModel('fayd.session.report', 'تقارير الحلقات')">عرض الكل ←</button>
+                        </div>
+                        <div class="fayd-dash-table-wrap">
+                            <table>
+                                <thead><tr><th>الطالب</th><th>المعلم</th><th>التقييم</th><th>الدرجة</th><th>القفل (24س)</th></tr></thead>
+                                <tbody>
+                                    <tr t-foreach="this.state.recentReports" t-as="rp" t-key="rp.id" class="fayd-click-row" t-on-click="() => this.openRecord('fayd.session.report', rp.id)">
+                                        <td><strong t-out="rp.studentName"/></td>
+                                        <td t-out="rp.teacherName"/>
+                                        <td><span t-attf-class="fayd-pill #{rp.ratingInfo.cls}" t-out="rp.ratingInfo.label"/></td>
+                                        <td><strong><t t-out="rp.score"/>%</strong></td>
+                                        <td>
+                                            <span t-if="rp.is_locked" class="fayd-pill muted">مغلق</span>
+                                            <span t-else="" class="fayd-pill ok">قابل للتعديل</span>
+                                        </td>
+                                    </tr>
+                                    <tr t-if="!this.state.recentReports.length">
+                                        <td colspan="5" class="fayd-empty-cell">لا توجد تقارير مسجّلة حتى الآن</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Row 3: Track Distribution Overview -->
+                <div class="fayd-dash-panel" style="margin-top:18px;">
+                    <div class="fayd-dash-panel-head">
+                        <h3>ملخّص المسارات الأكاديمية</h3>
+                        <button type="button" class="fayd-dash-link" t-on-click="() => this.openModel('fayd.track', 'المسارات الأكاديمية')">إدارة المسارات ←</button>
+                    </div>
+                    <div class="fayd-track-cards">
+                        <div t-foreach="this.state.trackStats" t-as="tr" t-key="tr.id" class="fayd-track-stat" t-on-click="() => this.openRecord('fayd.track', tr.id)">
+                            <div class="fayd-track-stat-top">
+                                <strong t-out="tr.name"/>
+                                <span class="fayd-pill primary"><t t-out="tr.activeCount"/> اشتراك نشط</span>
+                            </div>
+                            <div class="fayd-track-stat-meta">
+                                <span t-out="tr.nodesLabel"/>
+                                <span>متوسط الإنجاز: <strong t-out="tr.avgProgress"/>%</span>
+                            </div>
+                            <div class="fayd-mini-bar lg"><span t-attf-style="width:#{tr.avgProgress}%; background:#{tr.color};"/></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>
