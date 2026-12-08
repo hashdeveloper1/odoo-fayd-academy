@@ -1,0 +1,34 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_USER: odoo
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-fayd_change_me_2026}
+    volumes:
+      - fayd_pg_data:/var/lib/postgresql/data
+
+  odoo:
+    image: odoo:20.0
+    restart: unless-stopped
+    depends_on:
+      - db
+    ports:
+      - "8069:8069"
+    environment:
+      HOST: db
+      USER: odoo
+      PASSWORD: ${POSTGRES_PASSWORD:-fayd_change_me_2026}
+    volumes:
+      - fayd_odoo_data:/var/lib/odoo
+      - ./custom_addons:/mnt/extra-addons
+    command: >
+      odoo --db_host=db --db_user=odoo --db_password=${POSTGRES_PASSWORD:-fayd_change_me_2026}
+      -d fayd_academy_prod --db-filter=^fayd_academy_prod$
+      --addons-path=/usr/lib/python3/dist-packages/odoo/addons,/mnt/extra-addons
+      --proxy-mode --without-demo=all
+
+volumes:
+  fayd_pg_data:
+  fayd_odoo_data:

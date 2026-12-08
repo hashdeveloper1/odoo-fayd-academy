@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-inherit="web.NavBar.AppsMenu" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('o_navbar_apps_menu')]" position="replace">
+            <div t-if="!this.isScopedApp" class="o_navbar_apps_menu fayd-ent-apps-trigger">
+                <button
+                    type="button"
+                    class="fayd-ent-grid-btn"
+                    t-att-class="{ 'is-open': this.faydHome.open }"
+                    data-hotkey="h"
+                    title="لوحة التطبيقات — Apps Dashboard"
+                    data-available-offline=""
+                    t-on-click="this.toggleFaydHome"
+                >
+                    <i class="oi" data-icon="apps"/>
+                </button>
+
+                <t t-custom-portal="'body'">
+                    <div t-if="this.faydHome.open" class="fayd-ent-home-overlay" t-on-click.self="this.closeFaydHome">
+                        <div class="fayd-ent-home-inner">
+                            <div class="fayd-ent-home-top">
+                                <div class="fayd-ent-home-brand">
+                                    <img src="/fayd_academy/static/img/fayd_logo.svg" alt="Fayd Academy"/>
+                                    <div>
+                                        <strong>أكاديمية فيض</strong>
+                                        <span>لوحة التطبيقات والإدارة المركزية</span>
+                                    </div>
+                                </div>
+                                <div class="fayd-ent-search-wrap">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                                    <input
+                                        id="faydEntHomeSearch"
+                                        type="text"
+                                        placeholder="ابحث عن تطبيق... / Search apps..."
+                                        t-att-value="this.faydHome.query"
+                                        t-on-input="this.onFaydHomeSearch"
+                                    />
+                                </div>
+                                <button type="button" class="fayd-ent-close-btn" t-on-click="this.closeFaydHome" title="إغلاق (Esc)">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                                </button>
+                            </div>
+
+                            <div class="fayd-ent-apps-grid">
+                                <t t-foreach="this.faydFilteredApps" t-as="app" t-key="app.id">
+                                    <a
+                                        t-att-href="this.getMenuItemHref(app)"
+                                        t-att-data-menu-xmlid="app.xmlid"
+                                        t-att-data-section="app.id"
+                                        class="fayd-ent-app-tile"
+                                        t-att-class="{ 'is-active': this.menuService.getCurrentApp() === app }"
+                                        t-on-click.prevent="() => this.selectFaydApp(app)"
+                                    >
+                                        <div class="fayd-ent-app-icon">
+                                            <img t-if="app.webIconData" t-att-src="app.webIconData" t-att-alt="app.name"/>
+                                            <img t-elif="app.xmlid === 'fayd_academy.menu_fayd_root'" src="/fayd_academy/static/img/fayd_logo.svg" t-att-alt="app.name"/>
+                                            <span t-else="" class="fayd-ent-icon-fallback" t-out="(app.name || 'A').slice(0, 1)"/>
+                                        </div>
+                                        <span class="fayd-ent-app-name" t-out="app.name"/>
+                                    </a>
+                                </t>
+                            </div>
+
+                            <div class="fayd-ent-home-foot">
+                                <a href="/" target="_blank" class="fayd-ent-quick-link">الموقع العام</a>
+                                <a href="/student" target="_blank" class="fayd-ent-quick-link">بوابة الطالب</a>
+                                <a href="/teacher" target="_blank" class="fayd-ent-quick-link">بوابة المعلم</a>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </div>
+        </xpath>
+    </t>
+</templates>
